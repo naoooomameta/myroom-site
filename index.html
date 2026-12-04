@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>まいるーむ｜女性講師専門のオンライン学習塾</title>
+<meta name="description" content="まいるーむは、小学4年生〜中学3年生の女の子のための女性講師専門オンライン学習塾。自分の部屋で、やさしい女性の先生と1対1。毎日の課題と先生のひとことで「できた」を毎日ひとつ。学力と自分らしく生きる力を育てます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* plan: えんぴつ手書きノート。暖色クリーム地、Yomogi見出し、Zen Kurenaido小見出し、本文Kiwi Maru、桜色 #E8879C、やわらかい黄マーカー #FFE9A8、こげ茶 #5A4A50 */
+:root{--paper:#FFF8F4;--grid:#F6E4E4;--ink:#5A4A50;--blue:#E8879C;--blue2:#F8D3DC;--blue3:#FDF0F3;--hi:#FFE9A8;--hi2:#F2D27A;--sub:#8A7880;--white:#fff;--line:#06C755;--pink:#F6C9D3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Kiwi Maru',"Hiragino Mincho ProN",serif;line-height:1.9;font-size:15px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3,h4{margin:0;line-height:1.4;font-family:'Yomogi','Kiwi Maru',sans-serif;font-weight:400;color:var(--ink)}
+a{color:var(--blue)}img{max-width:100%;display:block}
+.in{max-width:1100px;margin:0 auto;padding:0 20px}
+.sec{padding:88px 0}
+.hi{background:linear-gradient(transparent 55%,var(--hi) 55%)}
+.lab{display:inline-block;font-family:'Zen Kurenaido',sans-serif;font-size:20px;color:var(--blue);border-bottom:3px solid var(--blue);padding-bottom:2px}
+.ttl{text-align:center}.ttl h2{font-size:38px;margin-top:14px}.ttl p{margin:12px 0 0;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 30px;border-radius:14px 4px 14px 4px;font-family:'Yomogi',sans-serif;text-decoration:none;font-size:17px;border:0;cursor:pointer;color:#fff;transition:transform .12s}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn-b{background:var(--blue);box-shadow:4px 4px 0 var(--blue2)}.btn-o{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}.btn-l{background:var(--line);box-shadow:4px 4px 0 #BFE9CC}
+.card{background:#fff;border:1.5px solid var(--ink);border-radius:20px 4px 20px 4px;padding:28px}
+.grid{display:grid;gap:24px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+table{border-collapse:collapse;width:100%}th,td{padding:14px 18px;text-align:left;border:1.5px solid var(--ink);font-size:15px;vertical-align:top;background:#fff}th{background:var(--blue3);font-family:'Yomogi',sans-serif;font-weight:400;width:200px;color:var(--ink)}
+.tape{position:absolute;width:110px;height:28px;background:var(--hi);opacity:.85}
+.r1{transform:rotate(-.6deg)}.r2{transform:rotate(.5deg)}.r3{transform:rotate(-.4deg)}
+@media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}th{width:140px}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}.sec{padding:60px 0}.ttl h2{font-size:27px}.sp-none{display:none!important}th,td{display:block;width:100%;border-top:0}tr:first-child th{border-top:1.5px solid var(--ink)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<style>
+.hd{position:sticky;top:0;z-index:30;background:rgba(255,253,247,.95);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--ink)}
+.hd .in{display:flex;align-items:center;justify-content:space-between;min-height:84px;max-width:1200px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--blue)}
+.logo b{font-family:'Yomogi',sans-serif;font-size:30px;font-weight:400}.logo small{font-size:12px;color:var(--sub)}
+.gnav{display:flex;gap:24px;font-size:15px;font-weight:500}.gnav a{color:var(--ink);text-decoration:none}.gnav a:hover{color:var(--blue)}
+.hcta{display:flex;gap:8px}.hcta .btn{min-height:46px;padding:0 18px;font-size:15px;box-shadow:none}
+@media(max-width:1060px){.gnav{display:none}}
+@media(max-width:640px){.hcta .btn{padding:0 12px;font-size:13px;min-height:40px}.logo small{display:none}.logo b{font-size:26px}}
+</style>
+<header class="hd">
+<div class="in">
+  <a href="#top" class="logo"><b>まいるーむ</b><small>女性講師専門のオンライン学習塾</small></a>
+  <nav class="gnav"><a href="#about">まいるーむって？</a><a href="#teacher">先生</a><a href="#flow">1週間</a><a href="#course">料金</a><a href="#voice">声</a><a href="#faq">Q&amp;A</a></nav>
+  <div class="hcta"><a href="#contact" class="btn btn-l">LINEで相談</a><a href="#form" class="btn btn-b">無料体験</a></div>
+</div>
+</header>
+
+<!-- メインビジュアル -->
+<style>
+.mv .in{max-width:1200px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:48px;padding-bottom:88px}
+.mv h1{font-size:66px;margin-top:20px;line-height:1.35}
+.mv .lead{font-size:16px;margin-top:22px;max-width:28em}
+.mv .ph{position:relative}
+.mv .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px 6px 24px 6px;transform:rotate(1.5deg);box-shadow:0 10px 30px rgba(43,47,58,.12)}
+.bub{position:absolute;background:#fff;border:1.5px solid var(--ink);border-radius:16px 16px 16px 2px;padding:12px 18px;font-family:'Yomogi',sans-serif;font-size:20px}
+.note{position:absolute;width:150px;background:var(--hi);padding:14px;font-family:'Yomogi',sans-serif;font-size:16px;line-height:1.5;box-shadow:2px 3px 0 var(--hi2)}
+@media(max-width:860px){.mv .in{grid-template-columns:1fr;padding-top:32px;padding-bottom:56px}.mv h1{font-size:40px}.bub{font-size:16px;padding:8px 14px}.note{width:120px;font-size:13px}}
+</style>
+<section id="top" class="mv">
+<div class="in">
+  <div>
+    <span class="lab">女性の先生だけの、オンライン塾</span>
+    <h1>じぶんの部屋で、<br><span class="hi">「できた」</span>を<br>毎日ひとつ。</h1>
+    <p class="lead">通塾なし、送り迎えなし。やさしい女性の先生と、自宅で1対1。毎朝とどく5分の課題と、先生の手書きみたいなひとこと。比べない、否定しない、わたしのペースで。小4〜中3の女の子のための学習塾です。</p>
+    <div style="display:flex;gap:16px;margin-top:30px;align-items:center;flex-wrap:wrap"><a href="#form" class="btn btn-b" style="min-height:60px;font-size:19px">無料体験に申し込む</a><a href="#contact" style="font-family:'Yomogi',sans-serif;font-size:17px;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink)">LINEで相談する</a></div>
+    <svg width="120" height="50" viewBox="0 0 120 50" aria-hidden="true" style="margin-top:8px;margin-left:290px" class="sp-none"><path d="M4 10 C 40 50, 80 50, 112 12" fill="none" stroke="#E8879C" stroke-width="3" stroke-linecap="round"/><path d="M98 8 l16 4 -8 14" fill="none" stroke="#E8879C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="ph">
+    <img src="img/girl-desk.jpg" alt="自分の部屋でタブレットを使って学ぶ女子生徒">
+    <span class="tape" style="left:40%;top:-14px;transform:rotate(-4deg)"></span>
+    <div class="bub" style="left:-16px;bottom:30px;transform:rotate(-3deg)">先生、ぜんいん女性！</div>
+    <div class="note" style="right:-10px;top:24px;transform:rotate(4deg)">今日の課題<br>5分で終わった〜</div>
+  </div>
+</div>
+</section>
+
+<!-- 4つのポイント -->
+<style>.pt .c{background:#fff;border:1.5px solid var(--ink);border-radius:20px 4px 20px 4px;padding:22px 16px;text-align:center}.pt .v{font-family:'Yomogi',sans-serif;font-size:32px;color:var(--blue);line-height:1.2}.pt .k{font-size:14px;margin-top:4px}</style>
+<section class="pt" style="padding:0 0 72px">
+<div class="in"><div class="grid g4">
+  <div class="c r1"><div class="v">100%</div><div class="k">先生は女性だけ</div></div>
+  <div class="c r2"><div class="v">1対1</div><div class="k">自分の部屋で個別授業</div></div>
+  <div class="c r3"><div class="v">毎日</div><div class="k">課題と先生のひとこと</div></div>
+  <div class="c r2"><div class="v">0円</div><div class="k">教材費・システム利用料</div></div>
+</div></div>
+</section>
+
+<!-- お知らせ -->
+<style>.news .in{display:flex;gap:20px;align-items:center;font-size:14px;flex-wrap:wrap;border-top:1.5px dashed var(--blue);border-bottom:1.5px dashed var(--blue);padding-top:14px;padding-bottom:14px}.news b{font-family:'Zen Kurenaido',sans-serif;font-weight:400;color:var(--blue);font-size:16px}.news time{color:var(--sub)}.news a{color:var(--ink);text-decoration:none}</style>
+<div class="news"><div class="in"><b>お知らせ</b><time>2026.XX.XX</time><a href="#form">開校記念：入会金（11,000円）無料キャンペーン実施中（○月○日まで）</a></div></div>
+
+<!-- お悩み -->
+<style>.pb .who{font-family:'Yomogi',sans-serif;font-size:20px;color:var(--blue);margin-bottom:10px}.pb .i{display:flex;gap:10px;padding:10px 0;border-bottom:1.5px dashed #D5D0C0;font-size:15px}.pb .i:last-child{border:0}.pb .i span{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:13px}</style>
+<section class="sec pb">
+<div class="in">
+  <div class="ttl"><span class="lab">こんなお悩み、ありませんか？</span><h2>「うちの子、先生に質問できないんです」<br class="sp-none">その一言から、まいるーむは始まります。</h2></div>
+  <div class="grid g2" style="margin-top:44px">
+    <div class="card r1"><div class="who">生徒さんのお悩み</div><div class="i"><span>？</span>男性の先生だと緊張して、わからなくても「わかった」と言ってしまう</div><div class="i"><span>？</span>塾の空気が苦手。みんなの前で間違えるのがこわい</div><div class="i"><span>？</span>家で何を勉強すればいいかわからず、結局スマホを見てしまう</div><div class="i"><span>？</span>「どうせ私なんて」が口ぐせになっている</div></div>
+    <div class="card r2"><div class="who">保護者さまのお悩み</div><div class="i"><span>？</span>夜の送り迎えや帰り道が心配。安心して学べる場所がほしい</div><div class="i"><span>？</span>塾に通わせても、家で勉強する習慣がつかない</div><div class="i"><span>？</span>料金や先生が、入ってみないとわからない塾が多い</div><div class="i"><span>？</span>点数より、自信をなくしている姿のほうが心配</div></div>
+  </div>
+  <p style="text-align:center;margin:40px 0 0;font-family:'Yomogi',sans-serif;font-size:22px">まいるーむは、<span class="hi">「女性の先生 × 自分の部屋 × 毎日の小さなできた」</span>で応えます。</p>
+</div>
+</section>
+
+<!-- まいるーむって？ -->
+<style>.ab .in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.ab .ph{position:relative}.ab img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px 24px 6px 24px;transform:rotate(-1.5deg);box-shadow:0 10px 30px rgba(43,47,58,.12)}.ab h2{font-size:34px;margin-top:14px}.ab p{margin:14px 0 0}.ab .three{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.ab .three span{background:#fff;border:1.5px solid var(--ink);border-radius:14px 4px 14px 4px;padding:6px 16px;font-family:'Yomogi',sans-serif;font-size:16px}@media(max-width:860px){.ab .in{grid-template-columns:1fr}}</style>
+<section id="about" class="sec ab" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
+<div class="in">
+  <div class="ph"><img src="img/girl-call.jpg" alt="タブレットで女性講師の授業を受ける女の子"><span class="tape" style="right:30px;top:-12px;transform:rotate(5deg)"></span></div>
+  <div>
+    <span class="lab">まいるーむって？</span>
+    <h2>学力だけでなく、<br>自分らしく生きる力を育てる塾。</h2>
+    <p>まいるーむは、女性講師専門のオンライン学習塾として、勉強を教えるだけでなく、生徒一人ひとりの気持ちに寄り添い、安心して学べる環境を提供します。</p>
+    <p>従来の塾にある厳しい・堅いイメージを払拭し、否定せず、比べず、一人ひとりのペースを大切にする指導を目指します。</p>
+    <p>名前の由来は「my room（わたしの部屋）」。いちばん安心できる自分の部屋が、そのまま頑張れる勉強部屋になるように。</p>
+    <div class="three"><span>否定しない</span><span>比べない</span><span>わたしのペース</span></div>
+  </div>
+</div>
+</section>
+
+<!-- 3つの柱 -->
+<style>.pl h3{font-size:32px;color:var(--blue)}.pl p{margin:10px 0 0;font-size:15px}.goal{margin-top:48px;position:relative;background:var(--hi);padding:40px 32px;text-align:center;border-radius:6px;box-shadow:4px 5px 0 var(--hi2)}.goal p{margin:8px 0 0;font-family:'Yomogi',sans-serif;font-size:24px;line-height:1.7}</style>
+<section class="sec pl">
+<div class="in">
+  <div class="ttl"><span class="lab">大切にしたい、3つの柱</span><h2>学力・マインド・自分らしさを、いっしょに育てる。</h2></div>
+  <div class="grid g3" style="margin-top:44px">
+    <div class="card r1"><h3>学力</h3><p>一人ひとりに合わせた丁寧な個別指導で、学力向上を目指します。週1回の1対1授業と毎日の課題で、学校の授業が「わかる」状態を保ちます。</p></div>
+    <div class="card r2"><h3>マインド</h3><p>物事の捉え方や考え方を学び、自己肯定感・挑戦する力・前向きに考える力を育てます。独自のマインド育成プログラムを導入しています。</p></div>
+    <div class="card r3"><h3>自分らしさ</h3><p>周りと比べず、自分の個性や価値を認め、自分の意思で考え、選択できる力を育てます。進路や将来の話にも、女性の先生が寄り添います。</p></div>
+  </div>
+  <div class="goal"><span style="font-size:14px;color:var(--sub)">私たちが目指す姿</span><p>どんな自分でも認め、自信を持ち、周りに流されず、<br class="sp-none">自分の意思で未来を選択できる女の子を育てる。</p></div>
+</div>
+</section>
+
+<!-- 先生たち -->
+<style>.tc .c{text-align:center;position:relative}.tc img{width:190px;height:190px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 24px rgba(43,47,58,.12);margin:0 auto}.tc h3{font-size:24px;margin-top:16px}.tc .m{font-family:'Zen Kurenaido',sans-serif;font-size:15px;color:var(--sub)}.tc p{margin:12px 0 0;font-size:14px;background:#fff;border:1.5px solid var(--ink);border-radius:16px 16px 16px 2px;padding:14px 16px;text-align:left}</style>
+<section id="teacher" class="sec tc" style="background:var(--blue3);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
+<div class="in">
+  <div class="ttl"><span class="lab">まいるーむの先生たち</span><h2>「お姉さんみたい」な先生と、<br class="sp-none">勉強も、将来の話も。</h2><p>講師は全員女性。選考と研修を通過した先生だけが担当します。体験で相性を確かめてから担当を決め、合わなければ無料で変更できます。</p></div>
+  <div class="grid g3" style="margin-top:44px">
+    <div class="c r1"><img src="img/teacher2.jpg" alt="講師"><h3>［講師名］先生</h3><div class="m">［大学・学部］／担当：英語・国語</div><p>「質問がこわかった中学時代があるから、聞きやすい先生でいることを一番大事にしています。」</p></div>
+    <div class="c r2"><img src="img/teacher.jpg" alt="講師" style="object-position:top"><h3>［講師名］先生</h3><div class="m">［大学・学部］／担当：数学・理科</div><p>「数学は、できない理由を1つずつ消していけば必ずできる。ゆっくりで大丈夫、いっしょにやろう。」</p></div>
+    <div class="c r3"><img src="img/mother.jpg" alt="講師" style="object-position:60% 30%"><h3>［講師名］先生</h3><div class="m">［大学・学部］／担当：英語・社会</div><p>「受験が終わっても『勉強っておもしろい』が残る授業をしたい。そのための1週間を、毎回考えています。」</p></div>
+  </div>
+  <p style="margin:20px 0 0;font-size:13px;color:var(--sub);text-align:center">※ 講師の氏名・写真・経歴は採用確定後に差し替えます。</p>
+</div>
+</section>
+
+<!-- 1週間の流れ -->
+<style>.fl .in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.fl h2{font-size:34px;margin-top:14px}.fl .s{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--ink);border-radius:16px 4px 16px 4px;padding:14px 18px}.fl .s span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--hi);display:flex;align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:18px}.fl .s b{font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px}.fl .s small{display:block;font-size:13px;color:var(--sub)}.fl .ph{position:relative}.fl img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px 6px 24px 6px;transform:rotate(1.5deg);box-shadow:0 10px 30px rgba(43,47,58,.12)}@media(max-width:860px){.fl .in{grid-template-columns:1fr}.fl img{aspect-ratio:4/3}}</style>
+<section id="flow" class="sec fl">
+<div class="in">
+  <div><span class="lab">まいるーむの1週間</span><h2>授業は週1回。<br>でも、「できた」は毎日。</h2>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:26px">
+      <div class="s r1"><span>1</span><div><b>毎朝7時、課題がとどく</b><small>その子だけの5〜15分ぶん。LINEで配信</small></div></div>
+      <div class="s r2"><span>2</span><div><b>やって、写真で送る</b><small>自分の部屋で、自分のタイミングで。出せない日があってもOK</small></div></div>
+      <div class="s r3"><span>3</span><div><b>翌朝までに先生のひとこと</b><small>まるつけ・解説・「ここまでできたね」</small></div></div>
+      <div class="s r2"><span>4</span><div><b>週1回、先生と1対1の授業（60分）</b><small>つまずきを解決して、次の1週間へ</small></div></div>
+      <div class="s r1"><span>5</span><div><b>毎週日曜、保護者さまへレポート</b><small>提出率・できたこと・来週の目標をLINEで</small></div></div>
+    </div>
+  </div>
+  <div class="ph"><img src="img/teacher.jpg" alt="オンラインで指導する女性講師"><div class="note" style="left:-14px;bottom:40px;transform:rotate(-4deg);width:170px">ここまでできたね！<br>明日もこの調子</div></div>
+</div>
+</section>
+
+<!-- 受講概要 -->
+<section class="sec" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
+<div class="in">
+  <div class="ttl"><span class="lab">受講概要</span><h2>対象・科目・時間帯など</h2></div>
+  <div style="margin-top:36px">
+  <table>
+    <tr><th>対象</th><td>小学4年生〜中学3年生の女子生徒（高校生はご相談ください）</td></tr>
+    <tr><th>講師</th><td>全員女性。選考・研修を通過した講師のみ。体験で相性を確認してから担当を決定します</td></tr>
+    <tr><th>授業形式</th><td>1対1のオンライン個別指導（ビデオ通話）</td></tr>
+    <tr><th>授業時間・回数</th><td>1回60分／週1回（月4回）が基本。月2回のライト、週2回コースもあります</td></tr>
+    <tr><th>授業時間帯</th><td>平日 16:00〜21:00／土日 9:00〜21:00（固定枠制。学校行事に合わせた振替可）</td></tr>
+    <tr><th>対応科目</th><td>英語・数学（算数）・国語・理科・社会の5教科。定期テスト対策・高校受験対策</td></tr>
+    <tr><th>毎日の課題</th><td>毎朝7時にLINEで配信、翌朝までに添削とコメント（ライトコースは週3回）</td></tr>
+    <tr><th>保護者サポート</th><td>毎週日曜の学習レポート（LINE）／3か月に1回の面談／いつでもLINE相談</td></tr>
+    <tr><th>必要なもの</th><td>スマホまたはタブレット（PC不要）、LINE、ノート・筆記用具。教材は学校教材・市販教材を使用</td></tr>
+    <tr><th>開講時期</th><td>通年。夏期・冬期・受験直前の季節講習は希望者のみ</td></tr>
+  </table>
+  </div>
+</div>
+</section>
+
+<!-- コース・料金 -->
+<style>.pr .p{position:relative;display:flex;flex-direction:column}.pr .p.rec{background:var(--blue3)}.pr .bd{position:absolute;top:-16px;left:18px;background:var(--hi);font-family:'Yomogi',sans-serif;font-size:14px;padding:3px 14px;transform:rotate(-3deg);box-shadow:2px 2px 0 var(--hi2)}.pr .nm{font-family:'Yomogi',sans-serif;font-size:20px}.pr .amt{font-family:'Yomogi',sans-serif;font-size:36px;margin-top:6px;line-height:1.2;color:var(--blue)}.pr .amt span{font-size:14px;color:var(--sub)}.pr .nt{font-size:13px;color:var(--sub);margin-top:4px}.pr ul{margin:16px 0 0;padding:14px 0 0;list-style:none;font-size:14px;border-top:1.5px dashed var(--ink)}.pr li{padding:3px 0 3px 22px;position:relative}.pr li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-family:'Yomogi',sans-serif}</style>
+<section id="course" class="sec pr">
+<div class="in">
+  <div class="ttl"><span class="lab">コース・料金</span><h2>料金は、ぜんぶ公開しています。</h2><p>表示はすべて税込。教材費・システム利用料はかかりません。</p></div>
+  <div class="grid g4" style="margin-top:44px">
+    <div class="card p r1"><div class="nm">ライトコース</div><div class="amt">25,300<span>円／月</span></div><div class="nt">小4〜中2</div><ul><li>月2回・60分の1対1授業</li><li>課題は週3回配信＋添削</li><li>毎週の保護者レポート</li></ul></div>
+    <div class="card p rec r2"><div class="bd">いちばん人気</div><div class="nm">スタンダードコース</div><div class="amt">30,800<span>円／月</span></div><div class="nt">中学生（小学生 28,600円）</div><ul><li>週1回・60分の1対1授業</li><li>毎日の課題＋翌朝までの添削</li><li>毎週の保護者レポート</li><li>定期テスト前は課題を増量</li></ul></div>
+    <div class="card p r3"><div class="nm">受験コース</div><div class="amt">38,500<span>円／月</span></div><div class="nt">中学3年生</div><ul><li>スタンダードの内容すべて</li><li>志望校別の個別カリキュラム</li><li>月1回の志望校面談</li><li>過去問・記述の添削</li></ul></div>
+    <div class="card p r2"><div class="nm">週2回コース</div><div class="amt">55,440<span>円／月</span></div><div class="nt">中学生（各コース月謝×1.8）</div><ul><li>週2回・60分の1対1授業</li><li>2科目を並行したい方に</li><li>受験直前期の追い込みに</li></ul></div>
+  </div>
+  <div style="margin-top:32px">
+  <table>
+    <tr><th>入会金</th><td>11,000円（姉妹は2人目から無料）</td></tr>
+    <tr><th>季節講習</th><td>55,000円（60分×10回）　夏期・冬期・受験直前。希望者のみ</td></tr>
+    <tr><th>追加授業</th><td>5,500円／60分　テスト前・長期休みに単発で追加できます</td></tr>
+    <tr><th>講師変更</th><td>無料（最初の3回以内はいつでも。以降もご相談ください）</td></tr>
+    <tr><th>教材費・システム利用料</th><td>0円（学校教材・市販教材を使用）</td></tr>
+    <tr><th>休会・退会</th><td>0円（前月末までのご連絡で翌月から）</td></tr>
+  </table>
+  </div>
+  <p style="margin:14px 0 0;font-size:13px;color:var(--sub)">※ 料金は構成案です。確定後に差し替えてください。高校生の方は個別にご案内します。</p>
+</div>
+</section>
+
+<!-- 比較 -->
+<section class="sec" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
+<div class="in">
+  <div class="ttl"><span class="lab">ほかの塾とのちがい</span><h2>まいるーむは、ここがちがう。</h2></div>
+  <div style="overflow-x:auto;margin-top:36px">
+  <table style="min-width:640px">
+    <tr><th style="width:auto;background:#fff"></th><th style="width:auto;background:var(--blue);color:#fff;text-align:center">まいるーむ</th><th style="width:auto;text-align:center">通学型の個別指導塾</th><th style="width:auto;text-align:center">大手オンライン家庭教師</th></tr>
+    <tr><th>講師の性別</th><td><b>全員女性。選べて、替えられる</b></td><td>男女混在。指定できないことが多い</td><td>男女混在。指定は有料の場合も</td></tr>
+    <tr><th>通塾・送迎</th><td><b>不要（自分の部屋で受講）</b></td><td>必要</td><td>不要</td></tr>
+    <tr><th>授業がない日</th><td><b>毎日の課題＋翌朝までに添削</b></td><td>宿題のみ</td><td>宿題のみ</td></tr>
+    <tr><th>育てるもの</th><td><b>学力・マインド・自分らしさ</b></td><td>学力</td><td>学力</td></tr>
+    <tr><th>料金の公開</th><td><b>入会金から追加授業まで公開</b></td><td>問い合わせ後に案内</td><td>公開（オプションは別途）</td></tr>
+    <tr><th>保護者への報告</th><td><b>毎週レポート＋3か月ごと面談</b></td><td>学期ごとの面談</td><td>月1回の報告書</td></tr>
+  </table>
+  </div>
+</div>
+</section>
+
+<!-- 声 -->
+<style>.vc .c{position:relative}.vc .h{display:flex;gap:12px;align-items:center}.vc .h img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 12px rgba(43,47,58,.12)}.vc .h b{font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px}.vc p{margin:14px 0 0;font-size:14px}.vc .r{margin-top:12px;font-family:'Yomogi',sans-serif;font-size:15px;color:var(--blue);border-top:1.5px dashed var(--ink);padding-top:10px}</style>
+<section id="voice" class="sec vc">
+<div class="in">
+  <div class="ttl"><span class="lab">生徒・保護者の声</span><h2>「できた！」の前と後。</h2></div>
+  <div class="grid g3" style="margin-top:44px">
+    <div class="card c r1"><span class="tape" style="left:30px;top:-14px;transform:rotate(-5deg);width:80px;height:22px"></span><div class="h"><img src="img/mother.jpg" alt=""><div><b>［学年］保護者</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［入塾前の状況 → 変化 → 現在の様子、の順で120字程度。実際の声に差し替え］</p><div class="r">定期テスト［科目］ ［前］点 → ［後］点</div></div>
+    <div class="card c r2"><span class="tape" style="right:30px;top:-14px;transform:rotate(4deg);width:80px;height:22px"></span><div class="h"><img src="img/girl-desk.jpg" alt=""><div><b>［学年］生徒本人</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［生徒本人の言葉に差し替え］</p><div class="r">毎日の課題 提出率 ［○○］%</div></div>
+    <div class="card c r3"><span class="tape" style="left:40%;top:-14px;transform:rotate(-2deg);width:80px;height:22px"></span><div class="h"><img src="img/girl-call.jpg" alt=""><div><b>［学年］保護者</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［実際の声に差し替え］</p><div class="r">［志望校］合格</div></div>
+  </div>
+  <p style="margin:16px 0 0;font-size:13px;color:var(--sub);text-align:center">※ 掲載は本人・保護者の許可を得たうえで行います。</p>
+</div>
+</section>
+
+<!-- 塾長メッセージ -->
+<style>.ms .in{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:start}.ms .ph{position:relative}.ms img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px 24px 6px 24px;transform:rotate(-1.5deg);box-shadow:0 10px 30px rgba(43,47,58,.12)}.ms h2{font-size:30px;margin-top:14px}.ms blockquote{margin:20px 0 0;font-size:15px}.ms blockquote p{margin:0 0 14px}@media(max-width:860px){.ms .in{grid-template-columns:1fr}.ms img{max-width:320px}}</style>
+<section id="message" class="sec ms" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
+<div class="in">
+  <div class="ph"><img src="img/teacher2.jpg" alt="塾長"><p style="margin:16px 0 0;font-size:14px"><b style="font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px">まいるーむ 塾長</b>　［塾長名］<br><span style="font-size:12px;color:var(--sub)">※ 写真は塾長の写真に差し替え</span></p></div>
+  <div>
+    <span class="lab">塾長からのメッセージ</span>
+    <h2>周りに流されず、<br class="sp-none">自分らしい未来を選べる女の子を増やしたい。</h2>
+    <blockquote>
+      <p>私自身、学生時代は自分に自信がなく、自分の軸を持てずに、周りの意見や環境に左右されてしまうことがありました。</p>
+      <p>本当はどうしたいのか、自分は何をしたいのかを考えても、自分で決断することができず、周りに合わせてしまうこともありました。</p>
+      <p>だからこそ、今の学生には同じような思いをしてほしくないと考えています。</p>
+      <p>勉強を通して学力を身につけることはもちろん大切ですが、それと同じくらい、自分自身を認めること、自分の考えを持つこと、自分の意思で選択することも大切だと思います。</p>
+      <p>この塾では、女性講師が一人ひとりに寄り添い、安心して自分を表現できる環境をつくりたいと考えています。</p>
+      <p>そして、勉強だけでなく、物事の捉え方や考え方を育てることで、どんな自分でも自信を持ち、周りに流されず、自分らしい未来を選択できる女の子を増やしていきたいです。</p>
+    </blockquote>
+  </div>
+</div>
+</section>
+
+<!-- 体験の流れ -->
+<style>.tf .s{text-align:center}.tf .n{display:inline-flex;width:48px;height:48px;border-radius:50%;background:var(--hi);align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:22px}.tf h3{font-size:20px;margin-top:10px}.tf p{margin:8px 0 0;font-size:14px;text-align:left}</style>
+<section class="sec tf">
+<div class="in">
+  <div class="ttl"><span class="lab">無料体験までの流れ</span><h2>迷ったら、まず体験！</h2><p>体験授業＋1週間の課題をお試し。合わなければそのまま終了でOKです。</p></div>
+  <div class="grid g4" style="margin-top:44px">
+    <div class="card s r1"><span class="n">1</span><h3>お申し込み</h3><p>LINEまたはフォームから、学年と困っていることを一言。24時間以内にご連絡します。</p></div>
+    <div class="card s r2"><span class="n">2</span><h3>オンライン面談（20分）</h3><p>お子さまの性格・学習状況を伺い、相性の良さそうな先生を2名ご提案します。</p></div>
+    <div class="card s r3"><span class="n">3</span><h3>体験授業＋課題を1週間</h3><p>60分の体験授業と、実際に課題が届く1週間。続けられるか、ご家庭で判断できます。</p></div>
+    <div class="card s r2"><span class="n">4</span><h3>ご入会</h3><p>納得いただけた場合のみ。無理な勧誘はいたしません。</p></div>
+  </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<style>.fq .cat{font-family:'Yomogi',sans-serif;font-size:20px;color:var(--blue);margin:36px 0 12px}.fq details{border:1.5px solid var(--ink);border-radius:16px 4px 16px 4px;margin-bottom:10px;background:#fff}.fq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 20px;font-weight:500;font-size:15px;position:relative;display:flex;align-items:center;gap:12px}.fq summary::-webkit-details-marker{display:none}.fq summary::before{content:"Q";flex:none;display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--hi);align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:16px}.fq summary::after{content:"＋";position:absolute;right:18px;top:14px;color:var(--blue);font-family:'Yomogi',sans-serif;font-size:20px}.fq details[open] summary::after{content:"－"}.fq details p{margin:0;padding:0 20px 16px 60px;font-size:14px;color:var(--sub)}</style>
+<section id="faq" class="sec fq" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
+<div class="in" style="max-width:860px">
+  <div class="ttl"><span class="lab">Q&amp;A</span><h2>よくあるご質問</h2></div>
+  <div class="cat">無料体験について</div>
+  <details open><summary>体験だけで入塾しなくても大丈夫ですか？</summary><p>はい。無理な勧誘はいたしません。体験授業と1週間の課題をお試しいただき、ご家庭でご判断ください。</p></details>
+  <details><summary>人見知りで、画面越しでも話せるか不安です。</summary><p>最初はチャットでのやりとりから始めることもできます。体験授業は保護者さま同席でも大丈夫です。</p></details>
+  <div class="cat">授業・先生について</div>
+  <details><summary>本当に先生は全員女性ですか？</summary><p>はい。在籍する講師は全員女性です。事務スタッフを含め、お子さまと接するのは女性のみです。</p></details>
+  <details><summary>先生と合わなかった場合は？</summary><p>最初の3回以内であれば無料で変更できます。その後もLINEでご相談いただければ対応します。</p></details>
+  <details><summary>授業を欠席した場合は？</summary><p>前日までのご連絡で振替できます。当日の体調不良などもLINEでご相談ください。</p></details>
+  <details><summary>学校に行けていない時期でも受講できますか？</summary><p>受講できます。生活リズムに合わせて授業時間と課題量を調整します。まず面談でご相談ください。</p></details>
+  <details><summary>毎日の課題は、必ず毎日やらないといけませんか？</summary><p>出せない日があっても問題ありません。提出率は週次レポートでお伝えし、無理のない量に調整します。週3回配信のライトコースもあります。</p></details>
+  <div class="cat">料金・環境について</div>
+  <details><summary>月謝以外にかかる費用はありますか？</summary><p>入会金（11,000円）のみです。教材費・システム利用料は0円。季節講習・追加授業は希望者のみです。</p></details>
+  <details><summary>パソコンがなくても受講できますか？</summary><p>スマホまたはタブレットがあれば受講できます。接続方法は保護者さま向けの手順書と初回サポートでご案内します。</p></details>
+  <details><summary>高校生でも入塾できますか？</summary><p>主な対象は小4〜中3ですが、中3から継続される方や個別にご希望のある方はご相談ください。</p></details>
+</div>
+</section>
+
+<!-- CTA -->
+<style>.cta{background:var(--blue);color:#fff;padding:72px 0;text-align:center}.cta h2{color:#fff;font-size:34px}.cta p{margin:12px 0 0;font-size:15px}.cta .b{display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap}.cta .btn{min-height:60px;padding:0 36px;font-size:18px;box-shadow:4px 4px 0 rgba(0,0,0,.25)}.cta .btn-w{background:var(--hi);color:var(--ink)}</style>
+<section id="contact" class="cta">
+<div class="in">
+  <h2>まずは、無料体験からお試しください。</h2>
+  <p>入塾を決めていなくても大丈夫です。料金や先生との相性など、何でもご相談ください。<br>受付時間 10:00〜21:00（年中無休）／24時間以内にご返信します</p>
+  <div class="b"><a href="https://lin.ee/XXXXXXX" class="btn btn-l">LINEで相談する</a><a href="#form" class="btn btn-w">無料体験・資料請求フォーム</a></div>
+</div>
+</section>
+
+<!-- フォーム -->
+<style>.fm label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}.fm .req{display:inline-block;background:var(--hi);font-family:'Yomogi',sans-serif;font-size:12px;padding:1px 8px;margin-left:8px;vertical-align:middle}.fm input,.fm select,.fm textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px 4px 12px 4px;padding:12px 14px;font-size:16px;font-family:inherit;background:#fff}.fm input:focus,.fm select:focus,.fm textarea:focus{outline:0;border-color:var(--blue);box-shadow:3px 3px 0 var(--blue2)}.fm .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.fm .done{display:none;background:var(--hi);padding:16px;font-size:14px}@media(max-width:640px){.fm .row{grid-template-columns:1fr}}</style>
+<section id="form" class="sec fm">
+<div class="in" style="max-width:760px">
+  <div class="ttl"><span class="lab">お申し込み</span><h2>無料体験・資料請求フォーム</h2></div>
+  <form id="f" class="card" style="padding:36px;margin-top:36px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div><label for="f-want">ご希望内容<span class="req">必須</span></label><select id="f-want" name="want"><option>無料体験授業を申し込む</option><option>資料を請求する</option><option>まず相談したい</option></select></div>
+      <div class="row">
+        <div><label for="f-name">保護者さまのお名前<span class="req">必須</span></label><input id="f-name" type="text" placeholder="例：山田 花子" required></div>
+        <div><label for="f-kana">ふりがな<span class="req">必須</span></label><input id="f-kana" type="text" placeholder="例：やまだ はなこ" required></div>
+      </div>
+      <div class="row">
+        <div><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" type="email" placeholder="例：example@mail.com" required></div>
+        <div><label for="f-tel">電話番号</label><input id="f-tel" type="tel" placeholder="例：090-0000-0000"></div>
+      </div>
+      <div class="row">
+        <div><label for="f-grade">お子さまの学年<span class="req">必須</span></label><select id="f-grade"><option>小学4年</option><option>小学5年</option><option>小学6年</option><option>中学1年</option><option>中学2年</option><option>中学3年</option><option>高校生・その他</option></select></div>
+        <div><label for="f-pref">お住まいの都道府県</label><input id="f-pref" type="text" placeholder="例：栃木県"></div>
+      </div>
+      <div><label for="f-msg">ご相談内容・ご質問（任意）</label><textarea id="f-msg" rows="4" placeholder="例：数学の点数が下がっていて、家でも勉強しません"></textarea></div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;font-size:13px"><input type="checkbox" style="width:auto" required><span><a href="#privacy">プライバシーポリシー</a>に同意する</span></label>
+      <button type="submit" class="btn btn-b" style="min-height:60px;font-size:18px">送信する</button>
+      <div class="done" id="done">お申し込みありがとうございます。24時間以内にご登録のメールアドレスへご連絡いたします。（※公開時にフォーム送信先を設定してください）</div>
+    </div>
+  </form>
+</div>
+</section>
+
+<!-- 運営会社 -->
+<section class="sec" style="padding-top:0">
+<div class="in" style="max-width:860px">
+  <div class="ttl"><span class="lab">運営会社</span><h2>会社概要</h2></div>
+  <div style="margin-top:32px">
+  <table>
+    <tr><th>塾名</th><td>まいるーむ（女性講師専門のオンライン学習塾）</td></tr>
+    <tr><th>運営会社</th><td>株式会社HYUMA</td></tr>
+    <tr><th>所在地</th><td>〒321-4225 栃木県芳賀郡益子町長堤1527-7</td></tr>
+    <tr><th>代表者</th><td>大根田 直</td></tr>
+    <tr><th>事業内容</th><td>学習塾の運営（まいるーむ／プラトン／ガリレオ）、教育フランチャイズ事業</td></tr>
+    <tr><th>お問い合わせ</th><td>［info@○○○.jp］／LINE公式アカウント</td></tr>
+  </table>
+  </div>
+</div>
+</section>
+
+<!-- フッター -->
+<style>.ft{background:var(--ink);color:#EADDE0;padding:48px 0 100px;font-size:13px}.ft a{color:#D5D7E0;text-decoration:none}.ft a:hover{text-decoration:underline}.ft .in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}.ft ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.ft h4{color:#fff;font-size:16px}@media(max-width:640px){.ft .in{grid-template-columns:1fr}}</style>
+<footer class="ft">
+<div class="in">
+  <div><div style="color:#fff;font-family:'Yomogi',sans-serif;font-size:26px">まいるーむ</div><p style="margin:8px 0 0">女性講師専門のオンライン学習塾<br>小学4年生〜中学3年生の女子生徒対象<br>運営：株式会社HYUMA（栃木県芳賀郡益子町）</p></div>
+  <div><h4>メニュー</h4><ul><li><a href="#about">まいるーむって？</a></li><li><a href="#teacher">先生たち</a></li><li><a href="#flow">1週間の流れ</a></li><li><a href="#course">コース・料金</a></li><li><a href="#voice">生徒・保護者の声</a></li><li><a href="#faq">よくある質問</a></li></ul></div>
+  <div><h4>その他</h4><ul><li><a href="#form">無料体験・資料請求</a></li><li><a href="#contact">講師募集</a></li><li><a href="#privacy" id="privacy">プライバシーポリシー</a></li><li><a href="#contact">特定商取引法に基づく表記</a></li></ul></div>
+</div>
+<p class="in" style="margin:36px auto 0;display:block;color:#B9A7AE">© 2026 HYUMA Inc. All rights reserved.</p>
+</footer>
+
+<!-- 追従CTA（スマホ） -->
+<style>.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1.5px solid var(--ink);padding:8px 12px;display:flex;gap:8px}.sticky .btn{flex:1 1 0;min-height:48px;font-size:15px;padding:0 10px;box-shadow:none}@media(min-width:861px){.sticky{display:none}}</style>
+<div class="sticky"><a href="https://lin.ee/XXXXXXX" class="btn btn-l">LINEで相談</a><a href="#form" class="btn btn-b">無料体験</a></div>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('done').style.display='block';this.querySelector('button').disabled=true;});
+</script>
+</body>
+</html>
