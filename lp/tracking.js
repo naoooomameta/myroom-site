@@ -2,7 +2,7 @@
  * META_PIXEL_ID に「まいるーむ専用」のピクセルIDを入れると有効になります。
  * （プラトン・ガリレオのピクセルIDは絶対に入れないこと）
  * - 全ページ：PageView
- * - /lp/：InitiateCheckout（フォーム到達。申込みフォームが画面に1秒以上表示されたら1ページ1回）
+ * - /lp/：InitiateCheckout と ViewContent（フォーム到達。申込みフォームが画面に1秒以上表示されたら1ページ1回）
  * - /lp/thanks/：Lead（無料体験の申込み完了）
  */
 (function () {
@@ -31,6 +31,8 @@
       if (sent) return;
       sent = true;
       fbq('track', 'InitiateCheckout', { content_name: 'まいるーむ LP フォーム到達' });
+      /* 広告の最適化用。リード目的のキャンペーンでは InitiateCheckout を選べないため ViewContent も送る */
+      fbq('track', 'ViewContent', { content_name: 'まいるーむ LP フォーム到達' });
     }
     if (!('IntersectionObserver' in window)) {
       [].forEach.call(document.querySelectorAll('a[href="#form"]'), function (a) { a.addEventListener('click', send); });
