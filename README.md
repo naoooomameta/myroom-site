@@ -20,3 +20,10 @@ git commit -am "..." && git push
 - お知らせの日付・生徒の声
 - フォーム送信先（Netlify Forms を使う場合は `<form>` に `netlify` 属性を追加）
 - 料金の確定値
+
+## Meta広告用LP（/lp/）
+- `lp/index.html` … Meta広告（Instagram）用の無料体験LP（noindex）。画像は `lp/img/`
+- `lp/thanks/index.html` … 申込み完了ページ（Leadイベントはここで発火）
+- `lp/tracking.js` … `META_PIXEL_ID` に**まいるーむ専用**のピクセルIDを入れると PageView／Lead が有効になる
+- フォームは Netlify Forms（フォーム名 `trial`）。UTM・fbclid を隠し項目で一緒に保存
+- 公開前の差し替え：キャンペーン期限［○月○日］、先着［○］名、料金確定値
