@@ -48,6 +48,19 @@ t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "zp5rr2r1i7");
 </script>
+<!-- Meta ドメイン認証 -->
+<meta name="facebook-domain-verification" content="q8gxhz42reo7vlij0wvjn3zk5050xa" />
+<!-- Meta Pixel（まいるーむ専用 1498422078924156） -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1498422078924156');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1498422078924156&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
 
@@ -493,6 +506,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   function post(o){return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
   function val(id){return ($(id).value||'').trim()}
 
+  /* Meta: マイクロCV。フォームへ進むCTAのタップ（1ページ1回） */
+  [].forEach.call(document.querySelectorAll('a[href="#form"]'),function(a){a.addEventListener('click',function(){
+    if(window.fbq&&!window.__icSent){window.__icSent=true;fbq('track','InitiateCheckout')}
+  })});
+
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var btn=f.querySelector('button[type=submit]');
@@ -501,6 +519,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     post(Object.assign({kind:'lead'},lead)).then(function(j){
       if(!j||!j.ok) throw new Error('ng');
       btn.textContent='送信しました';$('done').style.display='block';
+      /* Meta: 本命CV。送信成功時に1回だけ */
+      if(window.fbq&&!window.__leadSent){window.__leadSent=true;fbq('track','Lead',{content_name:lead.want})}
       openBk();
     }).catch(function(){btn.disabled=false;btn.textContent='送信する';$('ferr').style.display='block'});
   });
