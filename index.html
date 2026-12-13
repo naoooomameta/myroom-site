@@ -443,6 +443,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <button type="button" class="x" id="bk-x" aria-label="閉じる">×</button>
     <div id="bk-step1">
       <div class="bkh"><img src="img/yonaha-pc.jpg" alt=""><div><h3 id="bk-ttl">つづけて、面談の日時を選べます</h3><p class="sub">塾長 與那覇とのオンライン個別面談（<span id="bk-min">60</span>分・無料）</p></div></div>
+      <p id="bk-lead" style="font-size:14px;margin:14px 0 0">お子さまのこと、勉強のこと、何でもお聞かせください。</p>
       <div id="bk-load" class="lb">空いている日時を確認しています…</div>
       <div id="bk-body" hidden>
         <div class="lb">1. 日にちを選ぶ</div>
@@ -504,7 +505,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     }).catch(function(){btn.disabled=false;btn.textContent='送信する';$('ferr').style.display='block'});
   });
 
+  var COPY={
+    '無料体験授業を申し込む':['体験授業の前に、まずお話を聞かせてください','お子さまに合う先生と体験の内容を決めるための面談です。','あとで決める'],
+    '資料を請求する':['資料はメールでお送りします','読む前に聞いておきたいことがあれば、塾長に直接どうぞ。ご希望の方は面談の日時を選べます。','資料だけ受け取る'],
+    'まず相談したい':['ご相談の日時を選べます','勉強のこと、学校のこと、何でも大丈夫です。','あとで決める']
+  };
   function openBk(){
+    var c=COPY[(lead&&lead.want)||'']||COPY['まず相談したい'];
+    $('bk-ttl').textContent=c[0];$('bk-lead').textContent=c[1];$('bk-later').textContent=c[2];
     lastFocus=document.activeElement;
     $('bk').classList.add('on');document.body.style.overflow='hidden';$('bk-x').focus();
     if(!days.length) loadSlots();
