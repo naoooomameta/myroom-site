@@ -2,6 +2,7 @@
  * META_PIXEL_ID に「まいるーむ専用」のピクセルIDを入れると有効になります。
  * （プラトン・ガリレオのピクセルIDは絶対に入れないこと）
  * - 全ページ：PageView
+ * - /lp/：InitiateCheckout（フォーム到達。申込みフォームが画面に1秒以上表示されたら1ページ1回）
  * - /lp/thanks/：Lead（無料体験の申込み完了）
  */
 (function () {
@@ -20,4 +21,30 @@
   if (/^\/lp\/thanks\/?$/.test(location.pathname)) {
     fbq('track', 'Lead', { content_name: 'まいるーむ 1週間無料体験' });
   }
+
+  /* マイクロCV：フォーム到達（公式サイトと同じ InitiateCheckout を使用） */
+  function watchForm() {
+    var form = document.getElementById('form');
+    if (!form) return;
+    var sent = false, timer = null;
+    function send() {
+      if (sent) return;
+      sent = true;
+      fbq('track', 'InitiateCheckout', { content_name: 'まいるーむ LP フォーム到達' });
+    }
+    if (!('IntersectionObserver' in window)) {
+      [].forEach.call(document.querySelectorAll('a[href="#form"]'), function (a) { a.addEventListener('click', send); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (!timer) timer = setTimeout(function () { send(); io.disconnect(); }, 1000);
+        } else if (timer) { clearTimeout(timer); timer = null; }
+      });
+    }, { threshold: 0.25 });
+    io.observe(form);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchForm);
+  else watchForm();
 })();
