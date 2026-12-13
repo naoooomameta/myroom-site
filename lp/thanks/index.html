@@ -21,21 +21,133 @@ h1{font-family:'Yomogi',cursive;font-weight:400;font-size:28px;line-height:1.45;
 .n{flex:0 0 30px;height:30px;border-radius:50%;background:#D4506D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
 img.t{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid #fff}
 a.btn{display:block;margin-top:28px;background:#fff;border:2px solid #D4506D;color:#B0485F;text-decoration:none;border-radius:40px;padding:12px}
+.go{display:none;width:100%;margin-top:22px;background:#D4506D;color:#fff;border:0;border-radius:40px;padding:15px 12px;font-family:inherit;font-size:16px;font-weight:500;box-shadow:0 4px 0 #A53A53;cursor:pointer}
+.go small{display:block;font-size:12px;font-weight:400;opacity:.95}
+.bk{--paper:#FFF9F0;--ink:#4A3B33;--blue:#D4506D;--blue2:#F3C4CF;--hi:#FFF3C4;--sub:#6E5B52;position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(74,59,51,.5);padding:16px;text-align:left}
+.bk.on{display:flex}
+.bk .bx{background:var(--paper);border-radius:22px;width:100%;max-width:480px;max-height:92vh;overflow:auto;padding:26px 20px 22px;position:relative}
+.bk .x{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--ink);cursor:pointer;line-height:1}
+.bk .bkh{display:flex;gap:12px;align-items:center;margin-right:34px}
+.bk .bkh img{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #fff;flex:none}
+.bk h3{font-family:'Yomogi',cursive;font-weight:400;font-size:20px;line-height:1.4;margin:0}
+.bk .sub{font-size:13px;color:var(--sub);margin:4px 0 0}
+.bk .lb{font-weight:500;font-size:14px;margin:18px 0 8px}
+.bk .days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+.bk .days button,.bk .tms button{border:1.5px solid #D9C8BC;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;border-radius:12px;cursor:pointer;min-height:44px}
+.bk .days button{flex:none;padding:6px 14px;white-space:nowrap}
+.bk .tms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bk .days button[aria-pressed=true],.bk .tms button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.bk button:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.bk .pick{background:var(--hi);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:16px}
+.bk .act{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.bk .act .b1{flex:1 1 200px;min-height:54px;background:var(--blue);color:#fff;border:0;border-radius:40px;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.bk .act .b1[disabled]{opacity:.45;cursor:not-allowed}
+.bk .later{background:none;border:0;border-bottom:1.5px solid var(--ink);color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer;padding:4px 0;min-height:44px}
+.bk .msg{font-size:14px;margin-top:12px;color:#B4455A}
+.bk .ok{text-align:center;padding:8px 0}
+.bk .ok .when{font-family:'Yomogi',cursive;font-size:23px;margin:14px 0 8px}
 </style>
 </head>
 <body>
 <main>
 <img class="t" src="/lp/img/yonaha-wave.jpg" alt="塾長 與那覇あかり">
 <h1>お申し込み、<br><span class="mk">ありがとうございます！</span></h1>
-<p style="margin:14px 0 0">24時間以内に、ご登録のメールアドレス（またはお電話）へ<br>面談日程のご案内をお送りします。</p>
+<p style="margin:14px 0 0" id="lead-msg">24時間以内に、ご登録のメールアドレス（またはお電話）へ<br>面談日程のご案内をお送りします。</p>
+<button type="button" class="go" id="bk-reopen">つづけて、面談の日時を選ぶ<small>塾長とのオンライン面談・無料</small></button>
 <div class="card">
 <p style="margin:0;font-weight:500">このあとの流れ</p>
-<div class="step"><span class="n">1</span><span>まいるーむからご連絡（24時間以内）</span></div>
+<div class="step"><span class="n">1</span><span>面談の日時を決める（このページで選べます。あとからのご連絡でも大丈夫です）</span></div>
 <div class="step"><span class="n">2</span><span>オンライン面談（20分）で、お悩みを伺い先生を2名ご提案</span></div>
-<div class="step"><span class="n">3</span><span>体験授業（60分）＋7日間の毎朝の課題</span></div>
+<div class="step"><span class="n">3</span><span>体験授業（60分／小1〜小3は45分）＋7日間の課題</span></div>
 </div>
 <p style="margin:22px 0 0;font-size:13px;color:#6E5B52">※ メールが届かない場合は、迷惑メールフォルダもご確認ください。</p>
 <a class="btn" href="/">まいるーむ公式サイトを見る</a>
 </main>
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bk-ttl">
+  <div class="bx">
+    <button type="button" class="x" id="bk-x" aria-label="閉じる">×</button>
+    <div id="bk-step1">
+      <div class="bkh"><img src="/lp/img/yonaha-smile.jpg" alt=""><div><h3 id="bk-ttl">体験の前に、まずお話を聞かせてください</h3><p class="sub">塾長 與那覇とのオンライン個別面談（無料）</p></div></div>
+      <p style="font-size:14px;margin:14px 0 0">お子さまに合う先生と、体験の内容を決めるための面談です。</p>
+      <div id="bk-load" class="lb">空いている日時を確認しています…</div>
+      <div id="bk-body" hidden>
+        <div class="lb">1. 日にちを選ぶ</div>
+        <div class="days" id="bk-days"></div>
+        <div class="lb">2. 時間を選ぶ</div>
+        <div class="tms" id="bk-tms"></div>
+        <div class="pick" id="bk-pick" hidden></div>
+        <div class="msg" id="bk-msg" role="alert" hidden></div>
+        <div class="act"><button type="button" class="b1" id="bk-go" disabled>この日時で予約する</button><button type="button" class="later" id="bk-later">あとで決める</button></div>
+        <p class="sub" style="margin-top:12px">Google Meet で行います。予約後、ご登録のメールアドレスに参加用のご案内が届きます。</p>
+      </div>
+    </div>
+    <div id="bk-step2" class="ok" hidden>
+      <h3>ご予約ありがとうございます</h3>
+      <div class="when" id="bk-when"></div>
+      <p style="font-size:14px;margin:0">ご登録のメールアドレスに、Google カレンダーの招待（Google Meet の参加リンク付き）をお送りしました。当日はそちらからご参加ください。</p>
+      <div class="act" style="justify-content:center"><button type="button" class="b1" id="bk-close" style="flex:0 1 220px">閉じる</button></div>
+    </div>
+  </div>
+</div>
+<script>
+/* 面談予約（公式サイトと同じ Google Apps Script／myroomのGoogleカレンダー連携） */
+(function(){
+  var GAS='https://script.google.com/macros/s/AKfycbzjLcY76mrR_tBBXO00AW13_FE0A4dY3xyvjqhFf86wy1AxD2Cmr9QN_7sgByAp4voJ/exec';
+  var $=function(id){return document.getElementById(id)};
+  var raw=null;try{raw=JSON.parse(sessionStorage.getItem('mr_lead')||'null')}catch(e){}
+  if(!raw||!raw.mail)return; /* 申込み直後でなければ予約は出さない */
+  var lead={want:'無料体験授業を申し込む',name:raw.name||'',kana:'',mail:raw.mail,tel:raw.tel||'',grade:raw.grade||'',pref:'',msg:'（広告LPからのお申し込み）',hp:'',page:'/lp/'};
+  var sel={date:'',time:'',label:''},days=[],lastFocus=null;
+  function post(o){return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+  function openBk(){lastFocus=document.activeElement;$('bk').classList.add('on');document.body.style.overflow='hidden';$('bk-x').focus();if(!days.length)loadSlots()}
+  function closeBk(){$('bk').classList.remove('on');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  $('bk-x').onclick=$('bk-later').onclick=$('bk-close').onclick=closeBk;
+  $('bk').addEventListener('click',function(e){if(e.target===this)closeBk()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('bk').classList.contains('on'))closeBk()});
+  $('bk-reopen').style.display='block';
+  $('bk-reopen').addEventListener('click',openBk);
+  function loadSlots(){
+    $('bk-load').hidden=false;$('bk-load').textContent='空いている日時を確認しています…';$('bk-body').hidden=true;
+    fetch(GAS+'?action=slots').then(function(r){return r.json()}).then(function(j){
+      days=(j&&j.days)||[];
+      if(!days.length){$('bk-load').textContent='ただいま予約できる枠がありません。担当者から24時間以内にメールでご連絡いたします。';return}
+      $('bk-load').hidden=true;$('bk-body').hidden=false;renderDays();pickDay(days[0].date);
+    }).catch(function(){$('bk-load').textContent='空き枠を読み込めませんでした。担当者から24時間以内にメールでご連絡いたします。'});
+  }
+  function renderDays(){
+    $('bk-days').innerHTML='';
+    days.forEach(function(d){var b=document.createElement('button');b.type='button';b.textContent=d.label;b.setAttribute('aria-pressed','false');b.dataset.d=d.date;b.onclick=function(){pickDay(d.date)};$('bk-days').appendChild(b)});
+  }
+  function pickDay(date){
+    sel={date:date,time:'',label:''};
+    [].forEach.call($('bk-days').children,function(b){b.setAttribute('aria-pressed',b.dataset.d===date?'true':'false')});
+    var d=days.filter(function(x){return x.date===date})[0];
+    $('bk-tms').innerHTML='';
+    d.slots.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){
+      sel.time=t;sel.label=d.label+' '+t+'〜';
+      [].forEach.call($('bk-tms').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      $('bk-pick').hidden=false;$('bk-pick').textContent='選択中：'+sel.label;$('bk-go').disabled=false;$('bk-msg').hidden=true;
+    };$('bk-tms').appendChild(b)});
+    $('bk-pick').hidden=true;$('bk-go').disabled=true;
+  }
+  $('bk-go').addEventListener('click',function(){
+    if(!sel.time)return;
+    var b=this;b.disabled=true;b.textContent='予約しています…';$('bk-msg').hidden=true;
+    post(Object.assign({kind:'book',start:sel.date+'T'+sel.time},lead)).then(function(j){
+      b.textContent='この日時で予約する';
+      if(j&&j.ok){$('bk-step1').hidden=true;$('bk-step2').hidden=false;$('bk-when').textContent=sel.label;$('bk-reopen').style.display='none';
+        $('lead-msg').textContent='面談のご予約を承りました。当日お会いできるのを楽しみにしています。';
+        try{sessionStorage.removeItem('mr_lead')}catch(e){}
+        if(window.fbq)fbq('track','Schedule',{content_name:'まいるーむ LP 面談予約'});
+        $('bk-close').focus();return}
+      $('bk-msg').hidden=false;
+      if(j&&j.error==='taken'){$('bk-msg').textContent='その時間は直前に埋まってしまいました。別の日時をお選びください。';days=[];loadSlots()}
+      else{$('bk-msg').textContent='予約できませんでした。もう一度お試しください。';b.disabled=false}
+    }).catch(function(){b.textContent='この日時で予約する';b.disabled=false;$('bk-msg').hidden=false;$('bk-msg').textContent='通信エラーが発生しました。もう一度お試しください。'});
+  });
+  setTimeout(openBk,1200);
+})();
+</script>
+
 </body>
 </html>

@@ -3,6 +3,7 @@
  * （プラトン・ガリレオのピクセルIDは絶対に入れないこと）
  * - 全ページ：PageView
  * - /lp/：InitiateCheckout と ViewContent（フォーム到達。申込みフォームが画面に1秒以上表示されたら1ページ1回）
+ * - LINE相談ボタンのタップ：Contact
  * - /lp/thanks/：Lead（無料体験の申込み完了）
  */
 (function () {
@@ -49,4 +50,10 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchForm);
   else watchForm();
+
+  /* LINE相談ボタンのタップ（Contact） */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="lin.ee"]') : null;
+    if (a) fbq('track', 'Contact', { content_name: 'まいるーむ LP LINE相談' });
+  });
 })();
