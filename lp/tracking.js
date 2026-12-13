@@ -5,7 +5,7 @@
  * - /lp/thanks/：Lead（無料体験の申込み完了）
  */
 (function () {
-  var META_PIXEL_ID = ''; // 例: '123456789012345'
+  var META_PIXEL_ID = '1498422078924156'; // まいるーむ_ピクセル（公式サイトと同じ）
   if (!META_PIXEL_ID) return;
 
   !function (f, b, e, v, n, t, s) {
