@@ -9,6 +9,8 @@
 (function () {
   var META_PIXEL_ID = '1498422078924156'; // まいるーむ_ピクセル（公式サイトと同じ）
   if (!META_PIXEL_ID) return;
+  /* プレビュー用URLなど本番以外では送らない（テストで計測を汚さないため） */
+  if (!/(^|\.)myroom-juku\.jp$/.test(location.hostname)) return;
 
   !function (f, b, e, v, n, t, s) {
     if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
