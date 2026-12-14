@@ -82,7 +82,12 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(fm)).toString()})
       .then(function(r){if(!r.ok)throw r;
         try{sessionStorage.setItem('mr_lead',JSON.stringify({name:fm.elements['name'].value,mail:fm.elements['email'].value,tel:fm.elements['tel'].value,grade:fm.elements['grade'].value}))}catch(e){}
-        location.href='/lp/thanks/'})
+        /* サンクスメール（ご案内資料つき）と申込み一覧への記録。公式サイトと同じ受付の仕組みへ送る */
+        var lead={kind:'lead',want:'無料体験授業を申し込む',name:fm.elements['name'].value,kana:'',mail:fm.elements['email'].value,tel:fm.elements['tel'].value,grade:fm.elements['grade'].value,pref:'',msg:'（広告LPからのお申し込み）',hp:'',page:'/lp/'};
+        var go=function(){location.href='/lp/thanks/'};
+        var t=setTimeout(go,4000);
+        fetch('https://script.google.com/macros/s/AKfycbzjLcY76mrR_tBBXO00AW13_FE0A4dY3xyvjqhFf86wy1AxD2Cmr9QN_7sgByAp4voJ/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)})
+          .catch(function(){}).then(function(){clearTimeout(t);go()})})
       .catch(function(){b.disabled=false;alert('送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。')});
   });
 })();
