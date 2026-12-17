@@ -78,14 +78,16 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
   // どのLPから来たか（/lp/=meta-lp-v1、/lp/test/=meta-lp-test、/lp/habit/=meta-lp-habit）
   var lpv='meta-lp-v1';try{lpv=sessionStorage.getItem('mr_lp')||lpv}catch(e){}
   if(fm&&fm.elements['lp'])fm.elements['lp'].value=lpv;
-  var lpPath={'meta-lp-test':'/lp/test/','meta-lp-habit':'/lp/habit/'}[lpv]||'/lp/';
+  var lpPath={'meta-lp-test':'/lp/test/','meta-lp-habit':'/lp/habit/','meta-lp-test-b':'/lp/test-b/','meta-lp-habit-b':'/lp/habit-b/'}[lpv]||'/lp/';
+  // /lp/test-b/・/lp/habit-b/ から来た人：戻るリンクを元のLPへ、料金に触れない注記へ
+  if(/-b$/.test(lpv)){var bk=document.getElementById('form-back');if(bk)bk.setAttribute('href',lpPath);var nt=document.getElementById('form-note');if(nt)nt.textContent='30秒で完了／しつこい勧誘はしません';}
   // 送信（Netlify Forms）→ サンクスページへ
   if(fm)fm.addEventListener('submit',function(e){
     e.preventDefault();
     var b=fm.querySelector('button[type=submit]');b.disabled=true;
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(fm)).toString()})
       .then(function(r){if(!r.ok)throw r;
-        try{sessionStorage.setItem('mr_lead',JSON.stringify({name:fm.elements['name'].value,mail:fm.elements['email'].value,tel:fm.elements['tel'].value,grade:fm.elements['grade'].value,page:page}))}catch(e){}
+        try{sessionStorage.setItem('mr_lead',JSON.stringify({name:fm.elements['name'].value,mail:fm.elements['email'].value,tel:fm.elements['tel'].value,grade:fm.elements['grade'].value}))}catch(e){}
         /* サンクスメール（ご案内資料つき）と申込み一覧への記録。公式サイトと同じ受付の仕組みへ送る */
         var lead={kind:'lead',want:'無料体験授業を申し込む',name:fm.elements['name'].value,kana:'',mail:fm.elements['email'].value,tel:fm.elements['tel'].value,grade:fm.elements['grade'].value,pref:'',msg:'（広告LPからのお申し込み：'+lpv+'）',hp:'',page:lpPath};
         var go=function(){location.href='/lp/thanks/'};

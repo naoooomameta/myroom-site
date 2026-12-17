@@ -96,7 +96,7 @@ a.btn{display:block;margin-top:28px;background:#fff;border:2px solid #D4506D;col
   var $=function(id){return document.getElementById(id)};
   var raw=null;try{raw=JSON.parse(sessionStorage.getItem('mr_lead')||'null')}catch(e){}
   if(!raw||!raw.mail)return; /* 申込み直後でなければ予約は出さない */
-  var lead={want:'無料体験授業を申し込む',name:raw.name||'',kana:'',mail:raw.mail,tel:raw.tel||'',grade:raw.grade||'',pref:'',msg:'（広告LPからのお申し込み）',hp:'',page:raw.page||'/lp/'};
+  var lead={want:'無料体験授業を申し込む',name:raw.name||'',kana:'',mail:raw.mail,tel:raw.tel||'',grade:raw.grade||'',pref:'',msg:'（広告LPからのお申し込み）',hp:'',page:'/lp/'};
   var sel={date:'',time:'',label:''},days=[],lastFocus=null;
   function post(o){return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
   function openBk(){lastFocus=document.activeElement;$('bk').classList.add('on');document.body.style.overflow='hidden';$('bk-x').focus();if(!days.length)loadSlots()}
