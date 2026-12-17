@@ -42,7 +42,7 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
 <body>
 <div id="lp" style="width:100%;max-width:480px;margin:0 auto;box-sizing:border-box;background:#FFF9F0;color:#4A3B33;font-family:'Kiwi Maru',serif;font-size:15px;line-height:1.85">
 <section id="form" style="padding:26px 20px 50px;background:#FDEEF1;min-height:100vh">
-<p style="margin:0 0 18px;font-size:13px"><a href="/lp/" style="text-decoration:none">← 前のページにもどる</a></p>
+<p style="margin:0 0 18px;font-size:13px"><a id="form-back" href="/lp/" style="text-decoration:none">← 前のページにもどる</a></p>
 <div style="display:flex;gap:12px;align-items:center">
 <img src="/lp/img/yonaha-wave.jpg" alt="手を振る塾長" style="flex:0 0 96px;width:96px;height:96px;object-fit:cover;object-position:50% 25%;border-radius:50%;border:3px solid #fff">
 <p style="margin:0;background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6">お会いできるのを<br>楽しみにしています！<br><span style="font-size:11px">塾長　與那覇（よなは）</span></p>
@@ -84,6 +84,7 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
     var nt=document.getElementById('form-note');if(nt)nt.textContent='30秒で完了／しつこい勧誘はしません';
   }else lp='';
   var page=lp?'/lp/'+lp+'/':'/lp/';
+  var bk=document.getElementById('form-back');if(bk)bk.setAttribute('href',page);
   // 送信（Netlify Forms）→ サンクスページへ
   if(fm)fm.addEventListener('submit',function(e){
     e.preventDefault();
