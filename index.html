@@ -215,6 +215,50 @@ fbq('track','PageView');
 </div>
 </section>
 
+<!-- 入退室のお知らせ（保護者LINE） -->
+<style>.nf .in{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:center}.nf .ttl{grid-column:1/-1}
+.nf-ph{width:300px;margin:0 auto;background:#2B2F3A;border-radius:42px;padding:12px;box-shadow:0 18px 40px rgba(43,47,58,.18);transform:rotate(-2deg)}
+.nf-sc{background:#EEF2F7;border-radius:32px;overflow:hidden;font-family:'Hiragino Sans','Noto Sans JP',sans-serif}
+.nf-st{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600;color:var(--ink)}
+.nf-hd{display:flex;align-items:center;gap:8px;padding:6px 14px 10px;background:#fff;border-bottom:1px solid #E2E6EC;font-size:15px;font-weight:600;color:var(--ink)}.nf-hd i{font-style:normal;font-size:22px;line-height:1;color:var(--sub)}.nf-hd img{width:30px;height:30px;border-radius:50%;background:var(--blue3)}
+.nf-body{padding:14px 12px 22px;display:flex;flex-direction:column;gap:14px;min-height:380px}
+.nf-day{align-self:center;font-size:11px;color:#fff;background:rgba(90,74,80,.35);border-radius:20px;padding:2px 12px}
+.nf-m{display:flex;gap:8px;align-items:flex-start}.nf-m img{flex:none;width:32px;height:32px;border-radius:50%;background:#fff}
+.nf-m small{display:block;font-size:10px;color:var(--sub);margin-bottom:3px}
+.nf-b{display:flex;align-items:flex-end;gap:5px}.nf-b p{margin:0;background:#fff;border-radius:4px 16px 16px 16px;padding:9px 12px;font-size:13px;line-height:1.6;color:#2B2F3A;max-width:190px}.nf-b time{font-size:10px;color:var(--sub);white-space:nowrap}
+.nf-pts{display:flex;flex-direction:column;gap:16px}
+.nf-pt{display:flex;gap:16px;background:#fff;border:1.5px solid var(--ink);border-radius:20px 4px 20px 4px;padding:18px 22px}.nf-pt>span{flex:none;width:44px;height:44px;border-radius:50%;background:var(--hi);display:flex;align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:20px}
+.nf-pt b{font-family:'Yomogi',sans-serif;font-weight:400;font-size:19px;display:block;line-height:1.5}.nf-pt p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.8}
+.nf-voice{margin:6px 0 0;font-family:'Yomogi',sans-serif;font-size:16px;background:var(--hi);padding:10px 16px;box-shadow:2px 3px 0 var(--hi2);transform:rotate(-.8deg);align-self:flex-start}
+.nf-nt{grid-column:1/-1;margin:0;font-size:13px;color:var(--sub);text-align:center}
+@media(max-width:860px){.nf .in{grid-template-columns:1fr;gap:36px}.nf-ph{width:280px}}</style>
+<section id="notify" class="sec nf" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
+<div class="in">
+  <div class="ttl"><span class="lab">保護者さまの安心｜入室・退室のお知らせ</span><h2>「ちゃんと授業、始まったかな？」が、<br class="sp-none">LINEでわかる。</h2><p>お子さまが授業に入ったとき、授業から出たときに、まいるーむの公式LINEから保護者さまへお知らせが届きます。<br class="sp-none">お仕事中や外出先でも、スマホでお子さまの様子を確かめられます。</p></div>
+
+  <div class="nf-ph" role="img" aria-label="保護者さまのスマホに届くお知らせの画面イメージ。17:00の授業に入室しました、18:00に授業から退室しました、の2通">
+    <div class="nf-sc">
+      <div class="nf-st"><span>18:02</span><span>●●●</span></div>
+      <div class="nf-hd"><i>‹</i><img src="img/chara-mairun.webp" alt="" width="30" height="30" loading="lazy">まいるーむ</div>
+      <div class="nf-body">
+        <span class="nf-day">今日</span>
+        <div class="nf-m"><img src="img/chara-mairun.webp" alt="" width="32" height="32" loading="lazy"><div><small>まいるーむ</small><div class="nf-b"><p>【まいるーむ】さくらさんが17:00の授業に入室しました。今日もよろしくお願いします。</p><time>16:58</time></div></div></div>
+        <div class="nf-m"><img src="img/chara-mairun.webp" alt="" width="32" height="32" loading="lazy"><div><small>まいるーむ</small><div class="nf-b"><p>【まいるーむ】さくらさんが18:00に授業から退室しました。</p><time>18:02</time></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nf-pts">
+    <div class="nf-pt"><span>1</span><div><b>授業に入ったら「入室しました」</b><p>授業用のビデオ通話に入ると、お知らせが届きます。「今日もちゃんと始まった」が、離れていてもわかります。</p></div></div>
+    <div class="nf-pt"><span>2</span><div><b>10分たっても入室がないときは、すぐお知らせ</b><p>授業が始まって10分たっても入室がなければ、保護者さまと塾長にお知らせします。うっかり忘れや、つながらないトラブルに早めに気づけます。</p></div></div>
+    <div class="nf-pt"><span>3</span><div><b>授業が終わったら「退室しました」</b><p>授業から出た時刻をお知らせします。帰ってきたときの「おつかれさま」のきっかけにも。</p></div></div>
+    <p class="nf-voice">「入室したら知らせてほしい」という、保護者さまの声から生まれた仕組みです。</p>
+  </div>
+
+  <p class="nf-nt">※画面はイメージです（名前・時刻は見本）。お知らせは、まいるーむ公式LINEを友だち追加し、入塾時にお渡しするコードを送っていただいたご家庭に届きます。</p>
+</div>
+</section>
+
 <!-- なかまたち -->
 <section id="nakama" class="sec nk" style="padding-top:0">
 <div class="in">
@@ -370,7 +414,7 @@ fbq('track','PageView');
     <tr><th>授業時間帯</th><td>平日 16:00〜21:00／土日 9:00〜21:00（固定枠制。学校行事に合わせた振替可）</td></tr>
     <tr><th>対応科目</th><td>英語・数学（算数）・国語・理科・社会の5教科。定期テスト対策・高校受験対策</td></tr>
     <tr><th>課題</th><td>朝7時にLINEで配信、翌朝までに添削とコメント。ライト・スタンダードは週3回が基本（スタンダードは週5回にもできます）、受験コースは週5回。小1〜小3は1回5分（保護者さまのスマホで提出）</td></tr>
-    <tr><th>保護者サポート</th><td>毎週日曜の学習レポート（LINE）／3か月に1回の面談／いつでもLINE相談</td></tr>
+    <tr><th>保護者サポート</th><td>毎週日曜の学習レポート（LINE）／授業の入室・退室のお知らせ（LINE）／3か月に1回の面談／いつでもLINE相談</td></tr>
     <tr><th>必要なもの</th><td>パソコンまたはタブレット（カメラ・マイク付き）、インターネット環境、LINE（課題の提出用・スマホ可）、ノート・筆記用具。教材は学校教材・市販教材を使用</td></tr>
     <tr><th>開講時期</th><td>通年。夏期・冬期・受験直前の季節講習は希望者のみ</td></tr>
   </table>
