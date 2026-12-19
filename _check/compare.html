@@ -1,0 +1,10 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>変更前後</title>
+<style>body{margin:0;background:#eee;font-family:'Kiwi Maru',sans-serif}.w{display:flex;gap:24px;padding:12px 16px}.c b{display:block;font-size:18px;margin:0 0 6px;color:#333}.c b.a{color:#d0021b}iframe{border:2px solid #999;border-radius:8px;background:#fff;display:block}</style></head><body>
+<div class="w"><div class="c"><b>変更前</b><iframe id="b"></iframe></div><div class="c"><b class="a">変更後</b><iframe id="a"></iframe></div></div>
+<script>
+var q=new URLSearchParams(location.search),w=parseInt(q.get('w')||'375',10),h=parseInt(q.get('h')||'860',10),ts=(q.get('t')||'').split('|').filter(Boolean),off=parseInt(q.get('o')||'90',10);
+function norm(s){return s.replace(/[\s\u2060\u200b]/g,'')}
+function find(d,t){var best=null;d.querySelectorAll('body *').forEach(function(e){if(/^(SCRIPT|STYLE|HTML|BODY)$/.test(e.tagName))return;if(norm(e.textContent).indexOf(norm(t))>=0){if(!best||best.contains(e))best=e}});return best}
+function go(f){var d=f.contentDocument;d.querySelectorAll('details').forEach(function(x){x.open=true});var first=null;ts.forEach(function(t){var e=find(d,t);if(!e)return;e.style.outline='3px solid #e60012';e.style.outlineOffset='3px';if(!first)first=e});if(first){var y=first.getBoundingClientRect().top+f.contentWindow.scrollY-off;f.contentWindow.scrollTo(0,y)}}
+['b','a'].forEach(function(id){var f=document.getElementById(id);f.style.width=w+'px';f.style.height=h+'px';f.onload=function(){(f.contentDocument.fonts?f.contentDocument.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){go(f)},1200)})};setTimeout(function(){f.src=id==='b'?'/_check/before/':'/'},1500)});
+</script></body></html>
