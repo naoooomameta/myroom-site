@@ -22,6 +22,9 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Kiwi Maru',"Hiragino Mincho ProN",serif;line-height:1.9;font-size:15px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 h1,h2,h3,h4{margin:0;line-height:1.4;font-family:'Yomogi','Kiwi Maru',sans-serif;font-weight:400;color:var(--ink)}
+/* 改行：文節の切れ目（）でだけ折り返す／短い最終行を避ける */
+*:has(>wbr){word-break:keep-all;overflow-wrap:anywhere}
+html{word-break:auto-phrase}body{line-break:strict}h1,h2,h3,h3>span,b,strong,small,summary,label,.lab{text-wrap:balance}p,li,td,dd,blockquote{text-wrap:pretty}
 a{color:var(--blue)}img{max-width:100%;display:block}
 .in{max-width:1100px;margin:0 auto;padding:0 20px}
 .sec{padding:88px 0}
@@ -77,9 +80,9 @@ fbq('track','PageView');
 </style>
 <header class="hd">
 <div class="in">
-  <a href="#top" class="logo"><img src="img/logo.png" alt="まいるーむ" width="64" height="64" style="border-radius:50%"><span><b>まいるーむ</b><small>女性講師専門のオンライン学習塾</small></span></a>
-  <nav class="gnav"><a href="#worry">学年別のお悩み</a><a href="#about">まいるーむって？</a><a href="#teacher">先生</a><a href="#flow">1週間</a><a href="#course">コース</a><a href="#note">note</a><a href="#faq">Q&amp;A</a></nav>
-  <div class="hcta"><a href="#contact" class="btn btn-l">LINEで相談</a><a href="#form" class="btn btn-b">無料体験</a></div>
+  <a href="#top" class="logo"><img src="img/logo.png" alt="まいるーむ" width="64" height="64" style="border-radius:50%"><span><b>まいるーむ</b><small>女性講師専門の<wbr>オンライン学習塾</small></span></a>
+  <nav class="gnav"><a href="#worry">学年別の<wbr>お悩み</a><a href="#about">まいるーむって？</a><a href="#teacher">先生</a><a href="#flow">1週間</a><a href="#course">コース</a><a href="#note">note</a><a href="#faq">Q&amp;A</a></nav>
+  <div class="hcta"><a href="#contact" class="btn btn-l">LINEで<wbr>相談</a><a href="#form" class="btn btn-b">無料体験</a></div>
 </div>
 </header>
 
@@ -99,18 +102,18 @@ fbq('track','PageView');
 <section id="top" class="mv">
 <div class="in">
   <div>
-    <span class="lab">小1〜中3の女の子の、1対1オンライン塾</span>
-    <h1>テストも、<br>習慣も、<br><span class="hi">朝の5分</span>から。</h1>
-    <p class="lead">中学生は定期テスト・内申、小学生は毎日の勉強習慣。まいるーむは、学年ごとの「いま気になっていること」から始める1対1のオンライン塾です。朝7時にとどく課題と先生のひとこと、1対1の授業で、その子のペースで積み重ねます。毎週日曜には、保護者さまへレポートでようすをお届けします。</p>
-    <div class="gw"><a href="#worry-jh"><small>中学生の保護者さま</small>定期テスト・内申が気になる</a><a href="#worry-es"><small>小学生の保護者さま</small>勉強の習慣をつけたい</a></div>
-    <div style="display:flex;gap:16px;margin-top:30px;align-items:center;flex-wrap:wrap"><a href="#form" class="btn btn-b" style="min-height:60px;font-size:19px">無料体験に申し込む</a><a href="#contact" style="font-family:'Yomogi',sans-serif;font-size:17px;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink)">LINEで相談する</a></div>
-    <div class="mvc"><svg width="120" height="50" viewBox="0 0 120 50" aria-hidden="true" class="sp-none"><path d="M4 10 C 40 50, 80 50, 112 12" fill="none" stroke="#E8879C" stroke-width="3" stroke-linecap="round"/><path d="M98 8 l16 4 -8 14" fill="none" stroke="#E8879C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="cb">気になるほうを<br>押してみてね</div><img src="img/chara-mairun.webp" alt="まいるーむの公式キャラクター まいるん" width="140" height="140" loading="lazy"></div>
+    <span class="lab">小1〜中3の<wbr>女の子の、<wbr>1対1オンライン塾</span>
+    <h1>テストも、<br>習慣も、<br><span class="hi">朝の<wbr>5分</span>から。</h1>
+    <p class="lead">中学生は<wbr>定期テスト・内申、<wbr>小学生は<wbr>毎日の<wbr>勉強習慣。<wbr>まいるーむは、<wbr>学年ごとの<wbr>「いま気に<wbr>なっている<wbr>こと」から<wbr>始める<wbr>1対1の<wbr>オンライン塾です。<wbr>朝7時に<wbr>とどく<wbr>課題と<wbr>先生の<wbr>ひとこと、<wbr>1対1の<wbr>授業で、<wbr>その子の<wbr>ペースで<wbr>積み重ねます。<wbr>毎週<wbr>日曜には、<wbr>保護者さまへ<wbr>レポートでようすを<wbr>お届けします。</p>
+    <div class="gw"><a href="#worry-jh"><small>中学生の<wbr>保護者さま</small>定期テスト・内申が<wbr>気に<wbr>なる</a><a href="#worry-es"><small>小学生の<wbr>保護者さま</small>勉強の<wbr>習慣を<wbr>つけたい</a></div>
+    <div style="display:flex;gap:16px;margin-top:30px;align-items:center;flex-wrap:wrap"><a href="#form" class="btn btn-b" style="min-height:60px;font-size:19px">無料体験に<wbr>申し込む</a><a href="#contact" style="font-family:'Yomogi',sans-serif;font-size:17px;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink)">LINEで<wbr>相談する</a></div>
+    <div class="mvc"><svg width="120" height="50" viewBox="0 0 120 50" aria-hidden="true" class="sp-none"><path d="M4 10 C 40 50, 80 50, 112 12" fill="none" stroke="#E8879C" stroke-width="3" stroke-linecap="round"/><path d="M98 8 l16 4 -8 14" fill="none" stroke="#E8879C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="cb">気に<wbr>なる<wbr>ほうを<br>押してみてね</div><img src="img/chara-mairun.webp" alt="まいるーむの公式キャラクター まいるん" width="140" height="140" loading="lazy"></div>
   </div>
   <div class="ph">
     <img src="img/girl-desk.jpg" alt="自分の部屋でタブレットを使って学ぶ女子生徒">
     <span class="tape" style="left:40%;top:-14px;transform:rotate(-4deg)"></span>
-    <div class="bub" style="left:-16px;bottom:30px;transform:rotate(-3deg)">テスト範囲、あと2ページ！</div>
-    <div class="note" style="right:-10px;top:24px;transform:rotate(4deg)">今日の課題<br>5分で終わった〜</div>
+    <div class="bub" style="left:-16px;bottom:30px;transform:rotate(-3deg)">テスト範囲、<wbr>あと<wbr>2ページ！</div>
+    <div class="note" style="right:-10px;top:24px;transform:rotate(4deg)">今日の<wbr>課題<br>5分で<wbr>終わった〜</div>
   </div>
 </div>
 </section>
@@ -119,10 +122,10 @@ fbq('track','PageView');
 <style>.pt .c{background:#fff;border:1.5px solid var(--ink);border-radius:20px 4px 20px 4px;padding:22px 16px;text-align:center}.pt .v{font-family:'Yomogi',sans-serif;font-size:32px;color:var(--blue);line-height:1.2}.pt .k{font-size:14px;margin-top:4px}</style>
 <section class="pt" style="padding:0 0 72px">
 <div class="in"><div class="grid g4">
-  <div class="c r1"><div class="v">週3回〜</div><div class="k">朝とどく課題と先生のひとこと</div></div>
-  <div class="c r2"><div class="v">1対1</div><div class="k">自分の部屋で個別授業</div></div>
-  <div class="c r3"><div class="v">毎週</div><div class="k">保護者さまへレポート</div></div>
-  <div class="c r2"><div class="v">100%</div><div class="k">先生は女性だけ</div></div>
+  <div class="c r1"><div class="v">週3回〜</div><div class="k">朝<wbr>とどく<wbr>課題と<wbr>先生の<wbr>ひとこと</div></div>
+  <div class="c r2"><div class="v">1対1</div><div class="k">自分の<wbr>部屋で<wbr>個別授業</div></div>
+  <div class="c r3"><div class="v">毎週</div><div class="k">保護者さまへ<wbr>レポート</div></div>
+  <div class="c r2"><div class="v">100%</div><div class="k">先生は<wbr>女性だけ</div></div>
 </div></div>
 </section>
 
@@ -134,23 +137,23 @@ fbq('track','PageView');
 <style>.pb .who{font-family:'Yomogi',sans-serif;font-size:22px;color:var(--blue);line-height:1.4}.pb .who small{display:block;font-family:'Zen Kurenaido',sans-serif;font-size:15px;color:var(--sub)}.pb .i{display:flex;gap:10px;padding:10px 0;border-bottom:1.5px dashed #D5D0C0;font-size:15px}.pb .i:last-of-type{border:0}.pb .i span{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:13px}.pb .ans{margin-top:16px;background:var(--blue3);border-radius:14px 4px 14px 4px;padding:14px 16px}.pb .ans b{display:block;font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px;color:var(--blue)}.pb .ans ul{margin:6px 0 0;padding-left:1.2em;font-size:14px}.pb .ans li{margin:2px 0}.pb .card{scroll-margin-top:100px}.pb .oth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}.pb .oth div{background:#fff;border:1.5px solid var(--ink);border-radius:14px 4px 14px 4px;padding:12px 14px;font-size:14px;line-height:1.6}.pb .oth b{display:block;font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px}@media(max-width:860px){.pb .oth{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <section id="worry" class="sec pb">
 <div class="in">
-  <div class="ttl"><span class="lab">学年ごとの、こんなお悩み</span><h2>いま気になっていることから、<br class="sp-none">はじめませんか。</h2><p>中学生と小学生では、つまずきやすいところがちがいます。まいるーむは、学年ごとの「いま」に合わせて進め方を決めます。</p></div>
+  <div class="ttl"><span class="lab">学年ごとの、<wbr>こんな<wbr>お悩み</span><h2>いま気に<wbr>なっている<wbr>ことから、<br class="sp-none">はじめませんか。</h2><p>中学生と<wbr>小学生では、<wbr>つまずきやすい<wbr>ところが<wbr>ちがいます。<wbr>まいるーむは、<wbr>学年ごとの<wbr>「いま」に<wbr>合わせて<wbr>進め方を<wbr>決めます。</p></div>
   <div class="grid g2" style="margin-top:96px">
-    <div class="card r1" id="worry-jh"><div class="chv"><div class="cb">こころん「テスト前は、いっしょに作戦会議」</div><img src="img/chara-kokoron.webp" alt="こころん" width="96" height="96" loading="lazy"></div><div class="who"><small>中学生の保護者さま</small>定期テスト・内申のこと</div>
-      <div class="i"><span>？</span>テスト2週間前なのに、何から始めるか決まっていない</div><div class="i"><span>？</span>ワークや提出物が、テスト直前にまとめて残っている</div><div class="i"><span>？</span>内申が気になるけれど、どの科目から手をつければいいかわからない</div><div class="i"><span>？</span>部活で忙しく、平日はなかなか机に向かえない</div>
-      <div class="ans"><b>まいるーむでは</b><ul><li>朝7時に届く課題で、テスト範囲をこつこつ進めます</li><li>テスト前は課題を増やして、仕上げまで先生といっしょに</li><li>授業の最後に「今週の目標」を自分で決めます</li></ul></div></div>
-    <div class="card r2" id="worry-es"><div class="chv"><div class="cb">みみるん「まずは5分から、いっしょにね」</div><img src="img/chara-mimirun.webp" alt="みみるん" width="96" height="96" loading="lazy"></div><div class="who"><small>小学生の保護者さま</small>毎日の勉強習慣のこと</div>
-      <div class="i"><span>？</span>「宿題やったの？」の声かけが、毎日の日課になっている</div><div class="i"><span>？</span>机に向かっても、何から始めるか決まらず手が止まる</div><div class="i"><span>？</span>習い事で、勉強する時間が日によってばらばら</div><div class="i"><span>？</span>学年が上がる前に、自分で勉強する習慣をつけてほしい</div>
-      <div class="ans"><b>まいるーむでは</b><ul><li>朝7時、その子に合った課題がLINEで届きます（週3回が基本。小1〜小3は1回5分）</li><li>写真で出すだけ。翌朝までに先生がひとこと返します</li><li>決まった曜日・時間に届くので、「いつやるか」で迷いません</li></ul></div></div>
+    <div class="card r1" id="worry-jh"><div class="chv"><div class="cb">こころん<wbr>「テスト前は、<wbr>いっしょに<wbr>作戦会議」</div><img src="img/chara-kokoron.webp" alt="こころん" width="96" height="96" loading="lazy"></div><div class="who"><small>中学生の<wbr>保護者さま</small>定期テスト・内申の<wbr>こと</div>
+      <div class="i"><span>？</span>テスト2週間前なのに、<wbr>何から<wbr>始めるか<wbr>決まっていない</div><div class="i"><span>？</span>ワークや<wbr>提出物が、<wbr>テスト直前に<wbr>まとめて<wbr>残っている</div><div class="i"><span>？</span>内申が<wbr>気に<wbr>なるけれど、<wbr>どの<wbr>科目から<wbr>手を<wbr>つければいいかわからない</div><div class="i"><span>？</span>部活で<wbr>忙しく、<wbr>平日は<wbr>なかなか<wbr>机に<wbr>向かえない</div>
+      <div class="ans"><b>まいるーむでは</b><ul><li>朝7時に<wbr>届く<wbr>課題で、<wbr>テスト範囲を<wbr>こつこつ<wbr>進めます</li><li>テスト前は<wbr>課題を<wbr>増やして、<wbr>仕上げまで<wbr>先生と<wbr>いっしょに</li><li>授業の<wbr>最後に<wbr>「今週の<wbr>目標」を<wbr>自分で<wbr>決めます</li></ul></div></div>
+    <div class="card r2" id="worry-es"><div class="chv"><div class="cb">みみるん<wbr>「まずは<wbr>5分から、<wbr>いっしょにね」</div><img src="img/chara-mimirun.webp" alt="みみるん" width="96" height="96" loading="lazy"></div><div class="who"><small>小学生の<wbr>保護者さま</small>毎日の<wbr>勉強習慣の<wbr>こと</div>
+      <div class="i"><span>？</span>「宿題やったの？」の<wbr>声かけが、<wbr>毎日の<wbr>日課に<wbr>なっている</div><div class="i"><span>？</span>机に<wbr>向かっても、<wbr>何から<wbr>始めるか<wbr>決まらず<wbr>手が<wbr>止まる</div><div class="i"><span>？</span>習い事で、<wbr>勉強する<wbr>時間が<wbr>日に<wbr>よってばらばら</div><div class="i"><span>？</span>学年が<wbr>上がる<wbr>前に、<wbr>自分で<wbr>勉強する<wbr>習慣を<wbr>つけてほしい</div>
+      <div class="ans"><b>まいるーむでは</b><ul><li>朝7時、<wbr>その子に<wbr>合った<wbr>課題が<wbr>LINEで<wbr>届きます<wbr>（週3回が<wbr>基本。<wbr>小1〜<wbr>小3は<wbr>1回5分）</li><li>写真で<wbr>出すだけ。<wbr>翌朝までに<wbr>先生が<wbr>ひとこと<wbr>返します</li><li>決まった<wbr>曜日・<wbr>時間に<wbr>届くので、<wbr>「いつやるか」で<wbr>迷いません</li></ul></div></div>
   </div>
-  <p style="text-align:center;margin:36px 0 0;font-family:'Zen Kurenaido',sans-serif;font-size:18px">ほかにも、こんなご相談をいただいています</p>
+  <p style="text-align:center;margin:36px 0 0;font-family:'Zen Kurenaido',sans-serif;font-size:18px">ほかにも、<wbr>こんな<wbr>ご相談を<wbr>いただいています</p>
   <div class="oth">
-    <div class="r1"><b>中学受験を考えている</b>受験コースは中3の高校受験向けです。小学生の中学受験は、スタンダードコースをもとに、志望校に合わせた授業と課題を面談でいっしょに組み立てます。</div>
-    <div class="r2"><b>苦手な科目がある</b>算数・数学、英語など、つまずいた単元までさかのぼります。</div>
-    <div class="r3"><b>高校受験に向けて</b>定期テスト・内申から受験勉強まで、学年に合わせて。</div>
-    <div class="r2"><b>学校に行きづらい時期</b>生活リズムに合わせて、授業時間と課題の量を調整します。</div>
+    <div class="r1"><b>中学受験を<wbr>考えている</b>受験コースは<wbr>中3の<wbr>高校受験向けです。<wbr>小学生の<wbr>中学受験は、<wbr>スタンダードコースを<wbr>もとに、<wbr>志望校に<wbr>合わせた<wbr>授業と<wbr>課題を<wbr>面談で<wbr>いっしょに<wbr>組み立てます。</div>
+    <div class="r2"><b>苦手な<wbr>科目が<wbr>ある</b>算数・数学、<wbr>英語など、<wbr>つまずいた<wbr>単元まで<wbr>さかのぼります。</div>
+    <div class="r3"><b>高校受験に<wbr>向けて</b>定期テスト・内申から<wbr>受験勉強まで、<wbr>学年に<wbr>合わせて。</div>
+    <div class="r2"><b>学校に<wbr>行きづらい<wbr>時期</b>生活リズムに<wbr>合わせて、<wbr>授業時間と<wbr>課題の<wbr>量を<wbr>調整します。</div>
   </div>
-  <p style="text-align:center;margin:36px 0 0"><a href="#form" class="btn btn-b">無料体験で相談してみる</a></p>
+  <p style="text-align:center;margin:36px 0 0"><a href="#form" class="btn btn-b">無料体験で<wbr>相談してみる</a></p>
 </div>
 </section>
 
@@ -161,11 +164,11 @@ fbq('track','PageView');
   <div class="ph"><img src="img/girl-call.jpg" alt="タブレットで女性講師の授業を受ける女の子"><span class="tape" style="right:30px;top:-12px;transform:rotate(5deg)"></span></div>
   <div>
     <span class="lab">まいるーむって？</span>
-    <h2>学力だけでなく、<br>自分らしく生きる力を育てる塾。</h2>
-    <p>まいるーむは、女性講師専門のオンライン学習塾として、勉強を教えるだけでなく、生徒一人ひとりの気持ちに寄り添い、安心して学べる環境を提供します。</p>
-    <p>従来の塾にある厳しい・堅いイメージを払拭し、否定せず、比べず、一人ひとりのペースを大切にする指導を目指します。</p>
-    <p>名前の由来は「my room（わたしの部屋）」。いちばん安心できる自分の部屋が、そのまま頑張れる勉強部屋になるように。</p>
-    <div class="three"><span>否定しない</span><span>比べない</span><span>その子のペース</span></div>
+    <h2>学力だけでなく、<br>自分らしく<wbr>生きる<wbr>力を<wbr>育てる塾。</h2>
+    <p>まいるーむは、<wbr>女性講師専門の<wbr>オンライン学習塾<wbr>として、<wbr>勉強を<wbr>教えるだけでなく、<wbr>生徒一人ひとりの<wbr>気持ちに<wbr>寄り添い、<wbr>安心して<wbr>学べる<wbr>環境を<wbr>提供します。</p>
+    <p>従来の<wbr>塾に<wbr>ある<wbr>厳しい・<wbr>堅い<wbr>イメージを<wbr>払拭し、<wbr>否定せず、<wbr>比べず、<wbr>一人ひとりの<wbr>ペースを<wbr>大切に<wbr>する<wbr>指導を<wbr>目指します。</p>
+    <p>名前の<wbr>由来は<wbr>「my room<wbr>（わたしの<wbr>部屋）」。<wbr>いちばん安心できる<wbr>自分の<wbr>部屋が、<wbr>そのまま<wbr>頑張れる<wbr>勉強部屋に<wbr>なるように。</p>
+    <div class="three"><span>否定しない</span><span>比べない</span><span>その子の<wbr>ペース</span></div>
   </div>
 </div>
 </section>
@@ -174,13 +177,13 @@ fbq('track','PageView');
 <style>.pl h3{font-size:32px;color:var(--blue)}.pl p{margin:10px 0 0;font-size:15px}.goal{margin-top:48px;position:relative;background:var(--hi);padding:40px 32px;text-align:center;border-radius:6px;box-shadow:4px 5px 0 var(--hi2)}.goal p{margin:8px 0 0;font-family:'Yomogi',sans-serif;font-size:24px;line-height:1.7}</style>
 <section class="sec pl">
 <div class="in">
-  <div class="ttl"><span class="lab">大切にしたい、3つの柱</span><h2>学力・マインド・自分らしさを、いっしょに育てる。</h2></div>
+  <div class="ttl"><span class="lab">大切に<wbr>したい、<wbr>3つの<wbr>柱</span><h2>学力・マインド・<wbr>自分らしさを、<wbr>いっしょに<wbr>育てる。</h2></div>
   <div class="grid g3" style="margin-top:44px">
-    <div class="card r1"><h3>学力</h3><p>一人ひとりに合わせた丁寧な個別指導で、学力向上を目指します。1対1の授業と週3回からの課題で、学校の授業が「わかる」状態を保ちます。</p></div>
-    <div class="card r2"><h3>マインド</h3><p>物事の捉え方や考え方を学び、自己肯定感・挑戦する力・前向きに考える力を育てます。独自のマインド育成プログラムを導入しています。</p></div>
-    <div class="card r3"><h3>自分らしさ</h3><p>周りと比べず、自分の個性や価値を認め、自分の意思で考え、選択できる力を育てます。進路や将来の話にも、女性の先生が寄り添います。</p></div>
+    <div class="card r1"><h3>学力</h3><p>一人ひとりに<wbr>合わせた<wbr>丁寧な<wbr>個別指導で、<wbr>学力向上を<wbr>目指します。<wbr>1対1の<wbr>授業と<wbr>週3回からの<wbr>課題で、<wbr>学校の<wbr>授業が<wbr>「わかる」状態を<wbr>保ちます。</p></div>
+    <div class="card r2"><h3>マインド</h3><p>物事の<wbr>捉え方や<wbr>考え方を<wbr>学び、<wbr>自己肯定感・挑戦する<wbr>力・前向きに<wbr>考える<wbr>力を<wbr>育てます。<wbr>独自の<wbr>マインド育成<wbr>プログラムを<wbr>導入しています。</p></div>
+    <div class="card r3"><h3>自分らしさ</h3><p>周りと<wbr>比べず、<wbr>自分の<wbr>個性や<wbr>価値を<wbr>認め、<wbr>自分の<wbr>意思で<wbr>考え、<wbr>選択できる<wbr>力を<wbr>育てます。<wbr>進路や<wbr>将来の<wbr>話にも、<wbr>女性の<wbr>先生が<wbr>寄り添います。</p></div>
   </div>
-  <div class="goal"><span style="font-size:14px;color:var(--sub)">私たちが目指す姿</span><p>どんな自分でも認め、自信を持ち、周りに流されず、<br class="sp-none">自分の意思で未来を選択できる女の子を育てる。</p></div>
+  <div class="goal"><span style="font-size:14px;color:var(--sub)">私たちが<wbr>目指す姿</span><p>どんな<wbr>自分でも<wbr>認め、<wbr>自信を<wbr>持ち、<wbr>周りに<wbr>流されず、<br class="sp-none">自分の<wbr>意思で<wbr>未来を<wbr>選択できる<wbr>女の子を<wbr>育てる。</p></div>
 </div>
 </section>
 
@@ -188,13 +191,13 @@ fbq('track','PageView');
 <style>.tc .c{text-align:center;position:relative}.tc img{width:190px;height:190px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 24px rgba(43,47,58,.12);margin:0 auto}.tc h3{font-size:24px;margin-top:16px}.tc .m{font-family:'Zen Kurenaido',sans-serif;font-size:15px;color:var(--sub)}.tc p{margin:12px 0 0;font-size:14px;background:#fff;border:1.5px solid var(--ink);border-radius:16px 16px 16px 2px;padding:14px 16px;text-align:left}</style>
 <section id="teacher" class="sec tc" style="background:var(--blue3);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
 <div class="in">
-  <div class="ttl"><span class="lab">まいるーむの先生たち</span><h2>「お姉さんみたい」な先生と、<br class="sp-none">勉強も、将来の話も。</h2><p>講師は全員女性。選考と研修を通過した先生だけが担当します。面談で2名の先生をご提案し、体験で相性を確かめてから担当を決定。合わなければ無料で変更できます。</p></div>
+  <div class="ttl"><span class="lab">まいるーむの<wbr>先生たち</span><h2>「お姉さんみたい」⁠な<wbr>先生と、<br class="sp-none">勉強も、<wbr>将来の<wbr>話も。</h2><p>講師は<wbr>全員女性。<wbr>選考と<wbr>研修を<wbr>通過した<wbr>先生だけが<wbr>担当します。<wbr>面談で<wbr>2名の<wbr>先生を<wbr>ご提案し、<wbr>体験で<wbr>相性を<wbr>確かめてから<wbr>担当を<wbr>決定。<wbr>合わなければ<wbr>無料で<wbr>変更できます。</p></div>
   <div class="grid g3" style="margin-top:44px">
-    <div class="c r1"><img src="img/yonaha-pc.jpg" alt="與那覇あかり先生" style="object-position:top"><h3>與那覇 あかり先生</h3><div class="m">塾長</div><p>「自分に自信がなかった学生時代があるから、安心して自分を表現できる場所をつくりたい。まずは話を聞かせてね。」</p></div>
-    <div class="c r2"><img src="img/teacher.jpg" alt="講師" style="object-position:top"><h3>［講師名］先生</h3><div class="m">［大学・学部］／担当：数学・理科</div><p>「数学は、できない理由を1つずつ消していくのがコツ。ゆっくりで大丈夫、いっしょにやろう。」</p></div>
-    <div class="c r3"><img src="img/mother.jpg" alt="講師" style="object-position:60% 30%"><h3>［講師名］先生</h3><div class="m">［大学・学部］／担当：英語・社会</div><p>「受験が終わっても『勉強っておもしろい』が残る授業をしたい。そのための1週間を、毎回考えています。」</p></div>
+    <div class="c r1"><img src="img/yonaha-pc.jpg" alt="與那覇あかり先生" style="object-position:top"><h3>與那覇 あかり先生</h3><div class="m">塾長</div><p>「自分に<wbr>自信が<wbr>なかった<wbr>学生時代が<wbr>あるから、<wbr>安心して<wbr>自分を<wbr>表現できる<wbr>場所を<wbr>つくりたい。<wbr>まずは<wbr>話を<wbr>聞かせてね。」</p></div>
+    <div class="c r2"><img src="img/teacher.jpg" alt="講師" style="object-position:top"><h3>［講師名］<wbr>先生</h3><div class="m">［大学・学部］<wbr>／担当：数学・理科</div><p>「数学は、<wbr>できない<wbr>理由を<wbr>1つずつ消していくのが<wbr>コツ。<wbr>ゆっくりで<wbr>大丈夫、<wbr>いっしょに<wbr>やろう。」</p></div>
+    <div class="c r3"><img src="img/mother.jpg" alt="講師" style="object-position:60% 30%"><h3>［講師名］<wbr>先生</h3><div class="m">［大学・学部］<wbr>／担当：英語・社会</div><p>「受験が<wbr>終わっても<wbr>『勉強って<wbr>おもしろい』が<wbr>残る<wbr>授業を<wbr>したい。<wbr>その<wbr>ための<wbr>1週間を、<wbr>毎回<wbr>考えています。」</p></div>
   </div>
-  <p style="margin:20px 0 0;font-size:13px;color:var(--sub);text-align:center">※ 2人目以降の講師の氏名・写真・経歴は採用確定後に差し替えます。</p>
+  <p style="margin:20px 0 0;font-size:13px;color:var(--sub);text-align:center">※ 2人目以降の<wbr>講師の<wbr>氏名・写真・経歴は<wbr>採用確定後に<wbr>差し替えます。</p>
 </div>
 </section>
 
@@ -202,16 +205,16 @@ fbq('track','PageView');
 <style>.fl .in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.fl h2{font-size:34px;margin-top:14px}.fl .s{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--ink);border-radius:16px 4px 16px 4px;padding:14px 18px}.fl .s span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--hi);display:flex;align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:18px}.fl .s b{font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px}.fl .s small{display:block;font-size:13px;color:var(--sub)}.fl .ph{position:relative}.fl img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px 6px 24px 6px;transform:rotate(1.5deg);box-shadow:0 10px 30px rgba(43,47,58,.12)}@media(max-width:860px){.fl .in{grid-template-columns:1fr}.fl .ph{max-width:420px;margin:0 auto}.fl img{aspect-ratio:4/5;object-position:50% 30%}.fl .note{width:156px!important;bottom:20px!important;font-size:13px;padding:12px}}</style>
 <section id="flow" class="sec fl">
 <div class="in">
-  <div><span class="lab">まいるーむの1週間</span><h2>授業のない日も、<br>「できた」が積み重なる。</h2>
+  <div><span class="lab">まいるーむの<wbr>1週間</span><h2>授業の<wbr>ない<wbr>日も、<br>「できた」が<wbr>積み重なる。</h2>
     <div style="display:flex;flex-direction:column;gap:12px;margin-top:26px">
-      <div class="s r1"><span>1</span><div><b>朝7時、課題がとどく</b><small>その子だけの5〜15分ぶん。LINEで配信（週3回が基本。小1〜小3は1回5分）</small></div></div>
-      <div class="s r2"><span>2</span><div><b>お子さまが解いて、写真で送る</b><small>自分の部屋で、自分のタイミングで。出せない日があっても責めません</small></div></div>
-      <div class="s r3"><span>3</span><div><b>翌朝までに先生のひとこと</b><small>まるつけ・解説・「ここまでできたね」</small></div></div>
-      <div class="s r2"><span>4</span><div><b>先生と1対1の授業（60分）</b><small>つまずきを解決して、次の1週間へ</small></div></div>
-      <div class="s r1"><span>5</span><div><b>毎週日曜、保護者さまへレポート</b><small>提出率・できたこと・来週の目標をLINEで</small></div></div>
+      <div class="s r1"><span>1</span><div><b>朝7時、<wbr>課題が<wbr>とどく</b><small>その子だけの<wbr>5〜15分ぶん。<wbr>LINEで<wbr>配信<wbr>（週3回が<wbr>基本。<wbr>小1〜<wbr>小3は<wbr>1回5分）</small></div></div>
+      <div class="s r2"><span>2</span><div><b>お子さまが<wbr>解いて、<wbr>写真で送る</b><small>自分の<wbr>部屋で、<wbr>自分の<wbr>タイミングで。<wbr>出せない<wbr>日が<wbr>あっても<wbr>責めません</small></div></div>
+      <div class="s r3"><span>3</span><div><b>翌朝までに<wbr>先生の<wbr>ひとこと</b><small>まるつけ・解説・<wbr>「ここまで<wbr>できたね」</small></div></div>
+      <div class="s r2"><span>4</span><div><b>先生と<wbr>1対1の<wbr>授業<wbr>（60分）</b><small>つまずきを<wbr>解決して、<wbr>次の<wbr>1週間へ</small></div></div>
+      <div class="s r1"><span>5</span><div><b>毎週<wbr>日曜、<wbr>保護者さまへ<wbr>レポート</b><small>提出率・できた<wbr>こと・来週の<wbr>目標を<wbr>LINEで</small></div></div>
     </div>
   </div>
-  <div class="ph"><img src="img/yonaha-wave.jpg" alt="オンラインで指導する與那覇先生"><div class="note" style="left:-14px;bottom:40px;transform:rotate(-4deg);width:170px">ここまでできたね！<br>明日もこの調子</div></div>
+  <div class="ph"><img src="img/yonaha-wave.jpg" alt="オンラインで指導する與那覇先生"><div class="note" style="left:-14px;bottom:40px;transform:rotate(-4deg);width:170px">ここまで<wbr>できたね！<br>明日も<wbr>この<wbr>調子</div></div>
 </div>
 </section>
 
@@ -235,9 +238,9 @@ fbq('track','PageView');
 @media(max-width:860px){.nf .in{grid-template-columns:1fr;gap:36px}.nf-ph{width:280px}}</style>
 <section id="notify" class="sec nf" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
 <div class="in">
-  <div class="ttl"><span class="lab">保護者さまの安心｜入室・退室のお知らせ</span>
-    <div class="nf-ask"><span>今日の授業、ちゃんと始まったかな？</span><span>パソコンの前に、座れているかな？</span></div>
-    <h2>お仕事中や外出先で、<br class="sp-none">そう気になったことはありませんか？</h2><p>その「気になる」に、まいるーむの公式LINEがこたえます。<br class="sp-none">お子さまが授業に入ったとき、授業から出たときに、保護者さまのスマホへお知らせが届きます。<br class="sp-none">離れていても、お子さまが今日もがんばっていることがわかります。</p></div>
+  <div class="ttl"><span class="lab">保護者さまの<wbr>安心｜入室・退室の<wbr>お知らせ</span>
+    <div class="nf-ask"><span>今日の<wbr>授業、<wbr>ちゃんと<wbr>始まったかな？</span><span>パソコンの<wbr>前に、<wbr>座れているかな？</span></div>
+    <h2>お仕事中や<wbr>外出先で、<br class="sp-none">そう<wbr>気に<wbr>なったことは<wbr>ありませんか？</h2><p>その<wbr>「気に<wbr>なる」に、<wbr>まいるーむの<wbr>公式LINEが<wbr>こたえます。<br class="sp-none">お子さまが<wbr>授業に<wbr>入った<wbr>とき、<wbr>授業から<wbr>出た<wbr>ときに、<wbr>保護者さまの<wbr>スマホへ<wbr>お知らせが<wbr>届きます。<br class="sp-none">離れていても、<wbr>お子さまが<wbr>今日も<wbr>がんばっている<wbr>ことが<wbr>わかります。</p></div>
 
   <div class="nf-ph" role="img" aria-label="保護者さまのスマホに届くお知らせの画面イメージ。17:00の授業に入室しました、18:00に授業から退室しました、の2通">
     <div class="nf-sc">
@@ -245,32 +248,32 @@ fbq('track','PageView');
       <div class="nf-hd"><i>‹</i><img src="img/chara-mairun.webp" alt="" width="30" height="30" loading="lazy">まいるーむ</div>
       <div class="nf-body">
         <span class="nf-day">今日</span>
-        <div class="nf-m"><img src="img/chara-mairun.webp" alt="" width="32" height="32" loading="lazy"><div><small>まいるーむ</small><div class="nf-b"><p>【まいるーむ】さくらさんが17:00の授業に入室しました。今日もよろしくお願いします。</p><time>16:58</time></div></div></div>
-        <div class="nf-m"><img src="img/chara-mairun.webp" alt="" width="32" height="32" loading="lazy"><div><small>まいるーむ</small><div class="nf-b"><p>【まいるーむ】さくらさんが18:00に授業から退室しました。</p><time>18:02</time></div></div></div>
+        <div class="nf-m"><img src="img/chara-mairun.webp" alt="" width="32" height="32" loading="lazy"><div><small>まいるーむ</small><div class="nf-b"><p>【まいるーむ】さくらさんが<wbr>17:00の<wbr>授業に<wbr>入室しました。<wbr>今日も<wbr>よろしく<wbr>お願いします。</p><time>16:58</time></div></div></div>
+        <div class="nf-m"><img src="img/chara-mairun.webp" alt="" width="32" height="32" loading="lazy"><div><small>まいるーむ</small><div class="nf-b"><p>【まいるーむ】さくらさんが<wbr>18:00に<wbr>授業から<wbr>退室しました。</p><time>18:02</time></div></div></div>
       </div>
     </div>
   </div>
 
   <div class="nf-pts">
-    <div class="nf-pt"><span>1</span><div><b>授業に入ったら「入室しました」</b><p>授業用のビデオ通話に入ると、お知らせが届きます。「今日もちゃんと始まった」が、離れていてもわかります。</p></div></div>
-    <div class="nf-pt"><span>2</span><div><b>10分たっても入室がないときは、すぐお知らせ</b><p>授業が始まって10分たっても入室がなければ、保護者さまと塾長にお知らせします。うっかり忘れや、つながらないトラブルに早めに気づけます。</p></div></div>
-    <div class="nf-pt"><span>3</span><div><b>授業が終わったら「退室しました」</b><p>授業から出た時刻をお知らせします。帰ってきたときの「おつかれさま」のきっかけにも。</p></div></div>
-    <p class="nf-voice">「入室したら知らせてほしい」という、保護者さまの声から生まれた仕組みです。</p>
+    <div class="nf-pt"><span>1</span><div><b>授業に<wbr>入ったら<wbr>「入室しました」</b><p>授業用の<wbr>ビデオ通話に<wbr>入ると、<wbr>お知らせが<wbr>届きます。<wbr>「今日も<wbr>ちゃんと<wbr>始まった」が、<wbr>離れていても<wbr>わかります。</p></div></div>
+    <div class="nf-pt"><span>2</span><div><b>10分たっても<wbr>入室が<wbr>ない<wbr>ときは、<wbr>すぐ<wbr>お知らせ</b><p>授業が<wbr>始まって<wbr>10分たっても<wbr>入室が<wbr>なければ、<wbr>保護者さまと<wbr>塾長に<wbr>お知らせします。<wbr>うっかり<wbr>忘れや、<wbr>つながらない<wbr>トラブルに<wbr>早めに<wbr>気づけます。</p></div></div>
+    <div class="nf-pt"><span>3</span><div><b>授業が<wbr>終わったら<wbr>「退室しました」</b><p>授業から<wbr>出た<wbr>時刻を<wbr>お知らせします。<wbr>帰ってきた<wbr>ときの<wbr>「おつかれさま」の<wbr>きっかけにも。</p></div></div>
+    <p class="nf-voice">「入室したら<wbr>知らせてほしい」と<wbr>いう、<wbr>保護者さまの<wbr>声から<wbr>生まれた<wbr>仕組みです。</p>
   </div>
 
-  <p class="nf-nt">※画面はイメージです（名前・時刻は見本）。お知らせは、まいるーむ公式LINEを友だち追加し、入塾時にお渡しするコードを送っていただいたご家庭に届きます。</p>
+  <p class="nf-nt">※画面は<wbr>イメージです<wbr>（名前・<wbr>時刻は<wbr>見本）。<wbr>お知らせは、<wbr>まいるーむ<wbr>公式LINEを<wbr>友だち追加し、<wbr>入塾時に<wbr>お渡しする<wbr>コードを<wbr>送っていただいた<wbr>ご家庭に<wbr>届きます。</p>
 </div>
 </section>
 
 <!-- なかまたち -->
 <section id="nakama" class="sec nk" style="padding-top:0">
 <div class="in">
-  <div class="ttl"><span class="lab">まいるーむの なかまたち</span><h2>課題を出すたび、なかまが応援。</h2><p>課題を出すと、キャラクターが花丸とひとことを返します。小さな「できた」が続くように。</p></div>
+  <div class="ttl"><span class="lab">まいるーむの なかまたち</span><h2>課題を<wbr>出すたび、<wbr>なかまが<wbr>応援。</h2><p>課題を<wbr>出すと、<wbr>キャラクターが<wbr>花丸と<wbr>ひとことを<wbr>返します。<wbr>小さな<wbr>「できた」が<wbr>続くように。</p></div>
   <div class="grid g4">
-    <div class="c r1"><img src="img/chara-mairun.webp" alt="まいるん" width="150" height="150" loading="lazy"><b>まいるん</b><small>小さながんばりを見つけるのが得意</small></div>
-    <div class="c r2"><img src="img/chara-mimirun.webp" alt="みみるん" width="150" height="150" loading="lazy"><b>みみるん</b><small>おっとりしていて聞き上手</small></div>
-    <div class="c r3"><img src="img/chara-kokoron.webp" alt="こころん" width="150" height="150" loading="lazy"><b>こころん</b><small>心やさしく、いつでも味方</small></div>
-    <div class="c r2"><img src="img/chara-rurun.webp" alt="るるん" width="150" height="150" loading="lazy"><b>るるん</b><small>好奇心いっぱいで前向き</small></div>
+    <div class="c r1"><img src="img/chara-mairun.webp" alt="まいるん" width="150" height="150" loading="lazy"><b>まいるん</b><small>小さな<wbr>がんばりを<wbr>見つけるのが<wbr>得意</small></div>
+    <div class="c r2"><img src="img/chara-mimirun.webp" alt="みみるん" width="150" height="150" loading="lazy"><b>みみるん</b><small>おっとりしていて<wbr>聞き上手</small></div>
+    <div class="c r3"><img src="img/chara-kokoron.webp" alt="こころん" width="150" height="150" loading="lazy"><b>こころん</b><small>心やさしく、<wbr>いつでも<wbr>味方</small></div>
+    <div class="c r2"><img src="img/chara-rurun.webp" alt="るるん" width="150" height="150" loading="lazy"><b>るるん</b><small>好奇心<wbr>いっぱいで<wbr>前向き</small></div>
   </div>
 </div>
 </section>
@@ -327,33 +330,33 @@ fbq('track','PageView');
 </style>
 <section id="board" class="sec bd" style="padding-top:0">
 <div class="in">
-  <div class="ttl"><span class="lab">準備中｜「私の部屋」ボード</span><h2>先生とふたりで書きこむ、<br>その子だけの「お部屋」。</h2><p>生徒ひとりにひとつずつ、先生とお子さまの両方が書きこめるボードをつくっています。<br class="sp-none">毎週の目標とふりかえり、先生が置いた問題への答え、いっしょにがんばる相棒。<br class="sp-none">授業のない日も、先生とのやりとりがひとつの場所に残るようにしたいと考えています。</p></div>
+  <div class="ttl"><span class="lab">準備中｜<wbr>「私の<wbr>部屋」<wbr>ボード</span><h2>先生と<wbr>ふたりで<wbr>書きこむ、<br>その子だけの<wbr>「お部屋」。</h2><p>生徒ひとりに<wbr>ひとつずつ、<wbr>先生と<wbr>お子さまの<wbr>両方が<wbr>書きこめる<wbr>ボードを<wbr>つくっています。<br class="sp-none">毎週の<wbr>目標と<wbr>ふりかえり、<wbr>先生が<wbr>置いた<wbr>問題への<wbr>答え、<wbr>いっしょに<wbr>がんばる<wbr>相棒。<br class="sp-none">授業の<wbr>ない<wbr>日も、<wbr>先生との<wbr>やりとりが<wbr>ひとつの<wbr>場所に<wbr>残るように<wbr>したいと<wbr>考えています。</p></div>
 
   <div class="bd-wrap">
     <div class="bd-mock">
       <div class="bd-win" role="img" aria-label="「私の部屋」ボードの画面イメージ（開発中）。相棒キャラのひとこと、先週のふりかえり、今週の目標、先生が置いた問題と手書きの答え">
         <div class="bd-bar"><i></i><i></i><i></i></div>
-        <div class="bd-top"><img src="img/chara-mairun.webp" alt="" width="54" height="54" loading="lazy"><div><small>女性講師専門のオンライン学習塾 まいるーむ</small><b>あかりのへや</b></div></div>
+        <div class="bd-top"><img src="img/chara-mairun.webp" alt="" width="54" height="54" loading="lazy"><div><small>女性講師専門の<wbr>オンライン学習塾 まいるーむ</small><b>あかりの<wbr>へや</b></div></div>
         <div class="bd-grid">
           <div class="bd-col">
-            <div class="bd-p bd-buddy"><img src="img/chara-mairun.webp" alt="" width="56" height="56" loading="lazy"><div class="bd-say">先週は「できた」が2つ！<br>今週もいっしょにがんばろう</div></div>
-            <div class="bd-p"><h4>先週のふりかえり</h4>
-              <div class="bd-rf">毎日課題を3回ぜんぶ出す<span class="bd-chip on">できた</span></div>
-              <div class="bd-rf">漢字ドリルを1日1ページ<span class="bd-chip">すこし</span></div>
-              <div class="bd-rf">朝6時半におきる<span class="bd-chip on">できた</span></div>
+            <div class="bd-p bd-buddy"><img src="img/chara-mairun.webp" alt="" width="56" height="56" loading="lazy"><div class="bd-say">先週は<wbr>「できた」が<wbr>2つ！<br>今週も<wbr>いっしょに<wbr>がんばろう</div></div>
+            <div class="bd-p"><h4>先週の<wbr>ふりかえり</h4>
+              <div class="bd-rf">毎日<wbr>課題を<wbr>3回ぜんぶ出す<span class="bd-chip on">できた</span></div>
+              <div class="bd-rf">漢字ドリルを<wbr>1日1ページ<span class="bd-chip">すこし</span></div>
+              <div class="bd-rf">朝6時半に<wbr>おきる<span class="bd-chip on">できた</span></div>
             </div>
-            <div class="bd-p"><h4>今週の目標</h4>
-              <div class="bd-gl"><span>1</span>わり算の筆算を毎日5問</div>
-              <div class="bd-gl"><span>2</span>寝る前に明日の用意をする</div>
+            <div class="bd-p"><h4>今週の<wbr>目標</h4>
+              <div class="bd-gl"><span>1</span>わり算の<wbr>筆算を<wbr>毎日<wbr>5問</div>
+              <div class="bd-gl"><span>2</span>寝る<wbr>前に<wbr>明日の<wbr>用意を<wbr>する</div>
             </div>
           </div>
           <div class="bd-col">
-            <div class="bd-p"><h4>問題と回答</h4>
-              <div class="bd-q"><div class="bd-qh"><em>問1</em>96 ÷ 4 を筆算でとこう。</div>
+            <div class="bd-p"><h4>問題と<wbr>回答</h4>
+              <div class="bd-q"><div class="bd-qh"><em>問1</em>96 ÷ 4 を<wbr>筆算でとこう。</div>
                 <div class="bd-ans bd-ans-h"><svg class="bd-hissan" viewBox="0 0 300 160" role="img" aria-label="96わる4の筆算。答えは24"><g fill="none" stroke="#3d3a3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".88"><path d="M41 32 Q71 30.5 99 31.5"/><path d="M45 32 Q37 45 42 59"/><path d="M50 83 Q74 81.5 97 83"/><path d="M50 134 Q74 135.5 98 133.5"/></g><g fill="#3d3a3a" opacity=".9" font-family="Yomogi, 'Zen Kurenaido', sans-serif" text-anchor="middle"><text x="58" y="25" font-size="22" transform="rotate(-4 58 25)">2</text><text x="79" y="24" font-size="22" transform="rotate(3 79 24)">4</text><text x="18" y="53" font-size="22" transform="rotate(-3 18 53)">4</text><text x="57" y="53" font-size="22" transform="rotate(2 57 53)">9</text><text x="79" y="54" font-size="22" transform="rotate(-3 79 54)">6</text><text x="58" y="77" font-size="22" transform="rotate(-2 58 77)">8</text><text x="59" y="103" font-size="22" transform="rotate(3 59 103)">1</text><text x="78" y="102" font-size="22" transform="rotate(-2 78 102)">6</text><text x="58" y="128" font-size="22" transform="rotate(-2 58 128)">1</text><text x="79" y="129" font-size="22" transform="rotate(3 79 129)">6</text><text x="79" y="153" font-size="22" transform="rotate(-3 79 153)">0</text><text x="148" y="86" font-size="15" transform="rotate(-2 148 86)">こたえ</text><text x="207" y="95" font-size="36" transform="rotate(-4 207 95)">24</text></g><path d="M236 58 C 222 46, 186 48, 176 66 C 168 84, 190 104, 214 102 C 240 99, 248 78, 238 64 C 234 58, 226 54, 218 54" fill="none" stroke="#e0464e" stroke-width="3" stroke-linecap="round"/><path d="M262 40 l6 9 l12 -18" fill="none" stroke="#e0464e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <span class="bd-memo">先生より：すらすら解けたね！</span>
+                <span class="bd-memo">先生より：<wbr>すらすら<wbr>解けたね！</span>
               </div>
-              <div class="bd-q bd-hide-sp"><div class="bd-qh"><em>問2</em>「春」がつく言葉を2つ書こう。</div>
+              <div class="bd-q bd-hide-sp"><div class="bd-qh"><em>問2</em>「春」が<wbr>つく<wbr>言葉を<wbr>2つ<wbr>書こう。</div>
                 <div class="bd-ans" style="height:40px"><span style="font-size:22px">春休み・春風</span></div>
               </div>
             </div>
@@ -361,35 +364,35 @@ fbq('track','PageView');
         </div>
       </div>
       <div class="bd-phone" aria-hidden="true">
-        <div class="bd-p"><h4>今週の目標</h4><div class="bd-gl"><span>1</span>わり算を毎日5問</div><div class="bd-gl"><span>2</span>明日の用意</div></div>
+        <div class="bd-p"><h4>今週の<wbr>目標</h4><div class="bd-gl"><span>1</span>わり算を<wbr>毎日<wbr>5問</div><div class="bd-gl"><span>2</span>明日の<wbr>用意</div></div>
         <div class="bd-p"><h4>ふりかえり</h4><div class="bd-rf">課題3回<span class="bd-chip on">できた</span></div></div>
       </div>
-      <p class="bd-cap">※画面は開発中のイメージです（名前・内容は見本）</p>
+      <p class="bd-cap">※画面は<wbr>開発中の<wbr>イメージです<wbr>（名前・<wbr>内容は<wbr>見本）</p>
     </div>
 
     <div class="bd-ft">
-      <div class="bd-f"><span>1</span><div><b>今週の目標を書いて、翌週にふりかえる</b><p>目標は3つまで。次の週に「できた・すこし・まだ」でふりかえります。中学生ならテストまでの目標、小学生なら毎日の小さな習慣。早起きのような生活の目標も書けます。</p></div></div>
-      <div class="bd-f"><span>2</span><div><b>先生の問題に、ペンや文字で答える</b><p>先生が問題文やプリントの写真を置き、お子さまは手書きかキーボードで答えます。先生の○つけとひとことも、同じボードに残ります。</p></div></div>
-      <div class="bd-f"><span>3</span><div><b>いっしょにがんばる相棒をえらぶ</b><p>まいるん・みみるん・こころん・るるんの4体から1体。ボードの中で「先週の目標、どうだった？」と声をかけてくれます。</p>
+      <div class="bd-f"><span>1</span><div><b>今週の<wbr>目標を<wbr>書いて、<wbr>翌週に<wbr>ふりかえる</b><p>目標は<wbr>3つまで。<wbr>次の<wbr>週に<wbr>「できた・すこし・まだ」で<wbr>ふりかえります。<wbr>中学生なら<wbr>テストまでの<wbr>目標、<wbr>小学生なら<wbr>毎日の<wbr>小さな<wbr>習慣。<wbr>早起きのような<wbr>生活の<wbr>目標も<wbr>書けます。</p></div></div>
+      <div class="bd-f"><span>2</span><div><b>先生の<wbr>問題に、<wbr>ペンや<wbr>文字で<wbr>答える</b><p>先生が<wbr>問題文や<wbr>プリントの<wbr>写真を<wbr>置き、<wbr>お子さまは<wbr>手書きかキーボードで<wbr>答えます。<wbr>先生の<wbr>○つけと<wbr>ひとことも、<wbr>同じ<wbr>ボードに<wbr>残ります。</p></div></div>
+      <div class="bd-f"><span>3</span><div><b>いっしょに<wbr>がんばる<wbr>相棒を<wbr>えらぶ</b><p>まいるん・みみるん・こころん・るるんの<wbr>4体から<wbr>1体。<wbr>ボードの<wbr>中で<wbr>「先週の<wbr>目標、<wbr>どうだった？」と<wbr>声を<wbr>かけてくれます。</p>
         <div class="bd-ch"><img src="img/chara-mairun.webp" alt="まいるん" width="44" height="44" loading="lazy"><img src="img/chara-mimirun.webp" alt="みみるん" width="44" height="44" loading="lazy"><img src="img/chara-kokoron.webp" alt="こころん" width="44" height="44" loading="lazy"><img src="img/chara-rurun.webp" alt="るるん" width="44" height="44" loading="lazy"></div></div></div>
     </div>
   </div>
 
   <div class="bd-first">
-    <h3>入塾したら、<span style="display:inline-block">まずは「お部屋づくり」から。</span></h3>
-    <p>はじめてボードを開いたときに、相棒といっしょに準備をします。</p>
+    <h3>入塾したら、<span style="display:inline-block">まずは<wbr>「お部屋づくり」<wbr>⁠から。</span></h3>
+    <p>はじめて<wbr>ボードを<wbr>開いた<wbr>ときに、<wbr>相棒と<wbr>いっしょに<wbr>準備を<wbr>します。</p>
     <ol class="bd-steps">
-      <li><b>相棒をえらぶ</b><small>4体のなかから1体</small></li>
-      <li><b>呼び名をきめる</b><small>ニックネームでOK</small></li>
-      <li><b>ためし書き</b><small>ペンや文字で書いてみる</small></li>
-      <li><b>最初の目標をきめる</b><small>あとで先生と直せます</small></li>
+      <li><b>相棒を<wbr>えらぶ</b><small>4体の<wbr>なかから<wbr>1体</small></li>
+      <li><b>呼び名を<wbr>きめる</b><small>ニックネームで<wbr>OK</small></li>
+      <li><b>ためし書き</b><small>ペンや<wbr>文字で<wbr>書いてみる</small></li>
+      <li><b>最初の<wbr>目標を<wbr>きめる</b><small>あとで<wbr>先生と<wbr>直せます</small></li>
     </ol>
     <div class="bd-dev">
-      <div><b>パソコン・iPad</b>目標・ふりかえりに加えて、問題への答えまで書きこめます。</div>
-      <div><b>スマホ</b>目標とふりかえりを、すきま時間に書けます。</div>
+      <div><b>パソコン・iPad</b>目標・ふりかえりに<wbr>加えて、<wbr>問題への<wbr>答えまで<wbr>書きこめます。</div>
+      <div><b>スマホ</b>目標と<wbr>ふりかえりを、<wbr>すきま時間に<wbr>書けます。</div>
     </div>
   </div>
-  <p class="bd-nt">※「私の部屋」ボードは現在準備中の機能です。画面や内容は変わることがあります。始まる時期は決まりしだいお知らせします。</p>
+  <p class="bd-nt">※<wbr>「私の<wbr>部屋」<wbr>ボードは<wbr>現在準備中の<wbr>機能です。<wbr>画面や<wbr>内容は<wbr>変わる<wbr>ことが<wbr>あります。<wbr>始まる<wbr>時期は<wbr>決まりしだい<wbr>お知らせします。</p>
 </div>
 </section>
 
@@ -398,8 +401,8 @@ fbq('track','PageView');
 <div class="in" style="max-width:760px">
   <div style="position:relative;background:var(--hi);padding:34px 32px 30px;transform:rotate(-0.8deg);box-shadow:3px 4px 0 var(--hi2)">
     <span class="tape" style="left:50%;top:-14px;transform:translateX(-50%) rotate(2deg);background:#fff;opacity:.9"></span>
-    <div style="font-family:'Zen Kurenaido',sans-serif;font-size:15px;color:var(--sub);margin-bottom:6px">ここだけ、きみへ。</div>
-    <p style="font-family:'Yomogi',sans-serif;font-size:21px;line-height:1.9;margin:0">先生は、ぜんいん女の人。<br>「なんでできないの」は、言わないよ。<br>まちがえたら「どこで迷った？」から、いっしょに。<br>じぶんの部屋で、じぶんのペースで。<br>できたことを、まいにち ひとつ数えよう。</p>
+    <div style="font-family:'Zen Kurenaido',sans-serif;font-size:15px;color:var(--sub);margin-bottom:6px">ここだけ、<wbr>きみへ。</div>
+    <p style="font-family:'Yomogi',sans-serif;font-size:21px;line-height:1.9;margin:0">先生は、<wbr>ぜんいん女の人。<br>「なんで<wbr>できないの」は、<wbr>言わないよ。<br>まちがえたら<wbr>「どこで<wbr>迷った？」から、<wbr>いっしょに。<br>じぶんの<wbr>部屋で、<wbr>じぶんの<wbr>ペースで。<br>できた<wbr>ことを、<wbr>まいにち ひとつ<wbr>数えよう。</p>
   </div>
 </div>
 </section>
@@ -410,16 +413,16 @@ fbq('track','PageView');
   <div class="ttl"><span class="lab">受講概要</span><h2>対象・科目・時間帯など</h2></div>
   <div style="margin-top:36px">
   <table>
-    <tr><th>対象</th><td>小学1年生〜中学3年生の女子生徒（高校生の方はお問い合わせください）</td></tr>
-    <tr><th>講師</th><td>全員女性。選考・研修を通過した講師のみ。面談で2名をご提案し、体験で相性を確認してから担当を決定します</td></tr>
-    <tr><th>授業形式</th><td>1対1のオンライン個別指導（ビデオ通話）</td></tr>
-    <tr><th>授業時間・回数</th><td>1回60分（小1〜小3も60分）。月2回（ライト）、週1回、週2回から選べます</td></tr>
-    <tr><th>授業時間帯</th><td>平日 16:00〜21:00／土日 9:00〜21:00（固定枠制。学校行事に合わせた振替可）</td></tr>
-    <tr><th>対応科目</th><td>英語・数学（算数）・国語・理科・社会の5教科。定期テスト対策・高校受験対策</td></tr>
-    <tr><th>課題</th><td>朝7時にLINEで配信、翌朝までに添削とコメント。ライト・スタンダードは週3回が基本（スタンダードは週5回にもできます）、受験コースは週5回。小1〜小3は1回5分（保護者さまのスマホで提出）</td></tr>
-    <tr><th>保護者サポート</th><td>毎週日曜の学習レポート（LINE）／授業の入室・退室のお知らせ（LINE）／3か月に1回の面談／いつでもLINE相談</td></tr>
-    <tr><th>必要なもの</th><td>パソコンまたはタブレット（カメラ・マイク付き）、インターネット環境、LINE（課題の提出用・スマホ可）、ノート・筆記用具。教材は学校教材・市販教材を使用</td></tr>
-    <tr><th>開講時期</th><td>通年。夏期・冬期・受験直前の季節講習は希望者のみ</td></tr>
+    <tr><th>対象</th><td>小学1年生〜中学3年生の<wbr>女子生徒<wbr>（高校生の<wbr>方は<wbr>お問い合わせ<wbr>ください）</td></tr>
+    <tr><th>講師</th><td>全員女性。<wbr>選考・研修を<wbr>通過した<wbr>講師のみ。<wbr>面談で<wbr>2名を<wbr>ご提案し、<wbr>体験で<wbr>相性を<wbr>確認してから<wbr>担当を<wbr>決定します</td></tr>
+    <tr><th>授業形式</th><td>1対1の<wbr>オンライン個別指導<wbr>（ビデオ通話）</td></tr>
+    <tr><th>授業時間・回数</th><td>1回60分<wbr>（小1〜<wbr>小3も<wbr>60分）。<wbr>月2回<wbr>（ライト）、<wbr>週1回、<wbr>週2回から<wbr>選べます</td></tr>
+    <tr><th>授業時間帯</th><td>平日 16:00〜21:00／土日 9:00〜21:00<wbr>（固定枠制。<wbr>学校行事に<wbr>合わせた<wbr>振替可）</td></tr>
+    <tr><th>対応科目</th><td>英語・数学<wbr>（算数）・国語・理科・社会の<wbr>5教科。<wbr>定期テスト対策・高校受験対策</td></tr>
+    <tr><th>課題</th><td>朝7時に<wbr>LINEで<wbr>配信、<wbr>翌朝までに<wbr>添削と<wbr>コメント。<wbr>ライト・スタンダードは<wbr>週3回が<wbr>基本<wbr>（スタンダードは<wbr>週5回にも<wbr>できます）、<wbr>受験コースは<wbr>週5回。<wbr>小1〜<wbr>小3は<wbr>1回5分<wbr>（保護者さまの<wbr>スマホで<wbr>提出）</td></tr>
+    <tr><th>保護者サポート</th><td>毎週<wbr>日曜の<wbr>学習レポート<wbr>（LINE）<wbr>／授業の<wbr>入室・退室の<wbr>お知らせ<wbr>（LINE）<wbr>／3か月に<wbr>1回の<wbr>面談／いつでも<wbr>LINE相談</td></tr>
+    <tr><th>必要な<wbr>もの</th><td>パソコンまたは<wbr>タブレット<wbr>（カメラ・マイク付き）、<wbr>インターネット環境、<wbr>LINE<wbr>（課題の<wbr>提出用・スマホ可）、<wbr>ノート・筆記用具。<wbr>教材は<wbr>学校教材・市販教材を<wbr>使用</td></tr>
+    <tr><th>開講時期</th><td>通年。<wbr>夏期・冬期・受験直前の<wbr>季節講習は<wbr>希望者のみ</td></tr>
   </table>
   </div>
 </div>
@@ -431,24 +434,24 @@ fbq('track','PageView');
 <style>.pr .p{position:relative;display:flex;flex-direction:column}.pr .p.rec{background:var(--blue3)}.pr .bd{position:absolute;top:-16px;left:18px;background:var(--hi);font-family:'Yomogi',sans-serif;font-size:14px;padding:3px 14px;transform:rotate(-3deg);box-shadow:2px 2px 0 var(--hi2)}.pr .nm{font-family:'Yomogi',sans-serif;font-size:20px}.pr .amt{font-family:'Yomogi',sans-serif;font-size:36px;margin-top:6px;line-height:1.2;color:var(--blue)}.pr .amt span{font-size:14px;color:var(--sub)}.pr .nt{font-size:13px;color:var(--sub);margin-top:4px}.pr ul{margin:16px 0 0;padding:14px 0 0;list-style:none;font-size:14px;border-top:1.5px dashed var(--ink)}.pr li{padding:3px 0 3px 22px;position:relative}.pr li::before{content:"✓";position:absolute;left:0;top:0;color:var(--blue);font-family:'Yomogi',sans-serif}</style>
 <section id="course" class="sec pr">
 <div class="in">
-  <div class="ttl"><span class="lab">コース</span><h2>コースは、面談でいっしょに決めます。</h2><p>授業はどのコースも1回60分。授業の回数と課題の回数を、お子さまのいまのペースに合わせて選びます。受講料は、お子さまに合うコースと一緒に無料体験の面談でご案内します。教材費・システム利用料はかかりません。</p></div>
+  <div class="ttl"><span class="lab">コース</span><h2>コースは、<wbr>面談で<wbr>いっしょに<wbr>決めます。</h2><p>授業は<wbr>どの<wbr>コースも<wbr>1回60分。<wbr>授業の<wbr>回数と<wbr>課題の<wbr>回数を、<wbr>お子さまの<wbr>いまの<wbr>ペースに<wbr>合わせて<wbr>選びます。<wbr>受講料は、<wbr>お子さまに<wbr>合う<wbr>コースと<wbr>一緒に<wbr>無料体験の<wbr>面談で<wbr>ご案内します。<wbr>教材費・システム利用料は<wbr>かかりません。</p></div>
   <div class="grid g3" style="margin-top:44px">
-    <div class="card p r1"><div class="nm">ライトコース</div><div class="nt">小1〜中2｜まずは習慣づけから</div><ul><li>月2回・60分の1対1授業</li><li>課題は週3回配信＋添削</li><li>毎週の保護者レポート</li><li>習い事と両立したい方に</li></ul></div>
-    <div class="card p rec r2"><div class="bd">いちばん人気</div><div class="nm">スタンダードコース</div><div class="nt">小1〜中2｜基本のコース</div><ul><li>週1回または週2回・60分の1対1授業</li><li>課題は週3回配信＋翌朝までの添削</li><li>課題を週5回にするオプションあり</li><li>毎週の保護者レポート</li><li>定期テスト前は課題を増量</li></ul></div>
-    <div class="card p r3"><div class="nm">受験コース</div><div class="nt">中学3年生｜高校受験</div><ul><li>週1回または週2回・60分の1対1授業</li><li>課題は週5回配信＋翌朝までの添削</li><li>志望校別の個別カリキュラム</li><li>月1回の志望校面談</li><li>過去問・記述の添削</li></ul></div>
+    <div class="card p r1"><div class="nm">ライトコース</div><div class="nt">小1〜中2｜まずは<wbr>習慣づけから</div><ul><li>月2回・60分の<wbr>1対1授業</li><li>課題は<wbr>週3回配信＋添削</li><li>毎週の<wbr>保護者レポート</li><li>習い事と<wbr>両立したい<wbr>方に</li></ul></div>
+    <div class="card p rec r2"><div class="bd">いちばん<wbr>人気</div><div class="nm">スタンダードコース</div><div class="nt">小1〜中2｜基本の<wbr>コース</div><ul><li>週1回または<wbr>週2回・60分の<wbr>1対1授業</li><li>課題は<wbr>週3回配信＋翌朝までの<wbr>添削</li><li>課題を<wbr>週5回に<wbr>する<wbr>オプションあり</li><li>毎週の<wbr>保護者レポート</li><li>定期テスト前は<wbr>課題を<wbr>増量</li></ul></div>
+    <div class="card p r3"><div class="nm">受験コース</div><div class="nt">中学3年生｜高校受験</div><ul><li>週1回または<wbr>週2回・60分の<wbr>1対1授業</li><li>課題は<wbr>週5回配信＋翌朝までの<wbr>添削</li><li>志望校別の<wbr>個別カリキュラム</li><li>月1回の<wbr>志望校面談</li><li>過去問・記述の<wbr>添削</li></ul></div>
   </div>
   <div style="margin-top:32px">
   <table>
-    <tr><th>受講料</th><td>無料体験の面談で、コースと一緒にご案内します</td></tr>
-    <tr><th>入会金</th><td>開校記念キャンペーン中は無料</td></tr>
-    <tr><th>季節講習</th><td>夏期・冬期・受験直前（60分×10回）。希望者のみ</td></tr>
-    <tr><th>追加授業</th><td>テスト前・長期休みに、60分単位で追加できます</td></tr>
-    <tr><th>講師変更</th><td>無料（最初の3回以内はいつでも。以降もご相談ください）</td></tr>
-    <tr><th>教材費・システム利用料</th><td>0円（学校教材・市販教材を使用）</td></tr>
-    <tr><th>休会・退会</th><td>0円（前月末までのご連絡で翌月から）</td></tr>
+    <tr><th>受講料</th><td>無料体験の<wbr>面談で、<wbr>コースと<wbr>一緒に<wbr>ご案内します</td></tr>
+    <tr><th>入会金</th><td>開校記念キャンペーン中は<wbr>無料</td></tr>
+    <tr><th>季節講習</th><td>夏期・冬期・受験直前<wbr>（60分×10回）。<wbr>希望者のみ</td></tr>
+    <tr><th>追加授業</th><td>テスト前・<wbr>長期休みに、<wbr>60分単位で<wbr>追加できます</td></tr>
+    <tr><th>講師変更</th><td>無料<wbr>（最初の<wbr>3回以内は<wbr>いつでも。<wbr>以降も<wbr>ご相談ください）</td></tr>
+    <tr><th>教材費・システム利用料</th><td>0円<wbr>（学校教材・市販教材を<wbr>使用）</td></tr>
+    <tr><th>休会・退会</th><td>0円<wbr>（前月末までの<wbr>ご連絡で<wbr>翌月から）</td></tr>
   </table>
   </div>
-  <p style="margin:14px 0 0;font-size:13px;color:var(--sub)">※ 高校生の方はお問い合わせください。</p>
+  <p style="margin:14px 0 0;font-size:13px;color:var(--sub)">※ 高校生の<wbr>方は<wbr>お問い合わせ<wbr>ください。</p>
 </div>
 </section>
 
@@ -468,15 +471,15 @@ fbq('track','PageView');
 </style>
 <section class="sec" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
 <div class="in">
-  <div class="ttl"><span class="lab">ほかの塾とのちがい</span><h2>まいるーむは、ここがちがう。</h2></div>
+  <div class="ttl"><span class="lab">ほかの<wbr>塾とのちが<wbr>い</span><h2>まいるーむは、<wbr>ここが<wbr>ちがう。</h2></div>
   <div class="cmpw" style="margin-top:36px">
   <table class="cmp">
-    <tr><th style="width:auto;background:#fff"></th><th style="width:auto;background:var(--blue);color:#fff;text-align:center">まいるーむ</th><th style="width:auto;text-align:center">通学型の個別指導塾</th><th style="width:auto;text-align:center">大手オンライン家庭教師</th></tr>
-    <tr><th>講師の性別</th><td data-l="まいるーむ"><b>全員女性。選べて、替えられる</b></td><td data-l="通学型の塾">男女混在。指定できないことが多い</td><td data-l="大手オンライン">男女混在。指定は有料の場合も</td></tr>
-    <tr><th>通塾・送迎</th><td data-l="まいるーむ"><b>不要（自分の部屋で受講）</b></td><td data-l="通学型の塾">必要</td><td data-l="大手オンライン">不要</td></tr>
-    <tr><th>授業がない日</th><td data-l="まいるーむ"><b>週3回からの課題＋翌朝までに添削</b></td><td data-l="通学型の塾">宿題のみ</td><td data-l="大手オンライン">宿題のみ</td></tr>
-    <tr><th>育てるもの</th><td data-l="まいるーむ"><b>学力・マインド・自分らしさ</b></td><td data-l="通学型の塾">学力</td><td data-l="大手オンライン">学力</td></tr>
-    <tr><th>保護者への報告</th><td data-l="まいるーむ"><b>毎週レポート＋3か月ごと面談</b></td><td data-l="通学型の塾">学期ごとの面談</td><td data-l="大手オンライン">月1回の報告書</td></tr>
+    <tr><th style="width:auto;background:#fff"></th><th style="width:auto;background:var(--blue);color:#fff;text-align:center">まいるーむ</th><th style="width:auto;text-align:center">通学型の<wbr>個別指導塾</th><th style="width:auto;text-align:center">大手オンライン家庭教師</th></tr>
+    <tr><th>講師の<wbr>性別</th><td data-l="まいるーむ"><b>全員女性。<wbr>選べて、<wbr>替えられる</b></td><td data-l="通学型の塾">男女混在。<wbr>指定できない<wbr>ことが<wbr>多い</td><td data-l="大手オンライン">男女混在。<wbr>指定は<wbr>有料の<wbr>場合も</td></tr>
+    <tr><th>通塾・送迎</th><td data-l="まいるーむ"><b>不要<wbr>（自分の<wbr>部屋で<wbr>受講）</b></td><td data-l="通学型の塾">必要</td><td data-l="大手オンライン">不要</td></tr>
+    <tr><th>授業が<wbr>ない<wbr>日</th><td data-l="まいるーむ"><b>週3回からの<wbr>課題＋翌朝までに<wbr>添削</b></td><td data-l="通学型の塾">宿題のみ</td><td data-l="大手オンライン">宿題のみ</td></tr>
+    <tr><th>育てる<wbr>もの</th><td data-l="まいるーむ"><b>学力・マインド・<wbr>自分らしさ</b></td><td data-l="通学型の塾">学力</td><td data-l="大手オンライン">学力</td></tr>
+    <tr><th>保護者への<wbr>報告</th><td data-l="まいるーむ"><b>毎週<wbr>レポート＋3か月ごと<wbr>面談</b></td><td data-l="通学型の塾">学期ごとの<wbr>面談</td><td data-l="大手オンライン">月1回の<wbr>報告書</td></tr>
   </table>
   </div>
 </div>
@@ -487,13 +490,13 @@ fbq('track','PageView');
 <!-- 「生徒・保護者の声」は実際の声が入るまで非表示（復活時は hidden を外す） -->
 <section id="voice" hidden class="sec vc">
 <div class="in">
-  <div class="ttl"><span class="lab">生徒・保護者の声</span><h2>「できた！」の前と後。</h2></div>
+  <div class="ttl"><span class="lab">生徒・保護者の<wbr>声</span><h2>「できた！」の<wbr>前と<wbr>後。</h2></div>
   <div class="grid g3" style="margin-top:44px">
-    <div class="card c r1"><span class="tape" style="left:30px;top:-14px;transform:rotate(-5deg);width:80px;height:22px"></span><div class="h"><img src="img/mother.jpg" alt=""><div><b>［学年］保護者</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［入塾前の状況 → 変化 → 現在の様子、の順で120字程度。実際の声に差し替え］</p><div class="r">定期テスト［科目］ ［前］点 → ［後］点</div></div>
-    <div class="card c r2"><span class="tape" style="right:30px;top:-14px;transform:rotate(4deg);width:80px;height:22px"></span><div class="h"><img src="img/girl-desk.jpg" alt=""><div><b>［学年］生徒本人</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［生徒本人の言葉に差し替え］</p><div class="r">課題の提出率 ［○○］%</div></div>
-    <div class="card c r3"><span class="tape" style="left:40%;top:-14px;transform:rotate(-2deg);width:80px;height:22px"></span><div class="h"><img src="img/girl-call.jpg" alt=""><div><b>［学年］保護者</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［実際の声に差し替え］</p><div class="r">［志望校］合格</div></div>
+    <div class="card c r1"><span class="tape" style="left:30px;top:-14px;transform:rotate(-5deg);width:80px;height:22px"></span><div class="h"><img src="img/mother.jpg" alt=""><div><b>［学年］<wbr>保護者</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［入塾前の<wbr>状況 → 変化 → 現在の<wbr>様子、の<wbr>順で<wbr>120字程度。<wbr>実際の<wbr>声に<wbr>差し替え］</p><div class="r">定期テスト<wbr>［科目］ ［前］<wbr>点 → ［後］<wbr>点</div></div>
+    <div class="card c r2"><span class="tape" style="right:30px;top:-14px;transform:rotate(4deg);width:80px;height:22px"></span><div class="h"><img src="img/girl-desk.jpg" alt=""><div><b>［学年］<wbr>生徒本人</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［生徒本人の<wbr>言葉に<wbr>差し替え］</p><div class="r">課題の<wbr>提出率 ［○○］<wbr>%</div></div>
+    <div class="card c r3"><span class="tape" style="left:40%;top:-14px;transform:rotate(-2deg);width:80px;height:22px"></span><div class="h"><img src="img/girl-call.jpg" alt=""><div><b>［学年］<wbr>保護者</b><div style="font-size:12px;color:var(--sub)">［都道府県］</div></div></div><p>［実際の<wbr>声に<wbr>差し替え］</p><div class="r">［志望校］合格</div></div>
   </div>
-  <p style="margin:16px 0 0;font-size:13px;color:var(--sub);text-align:center">※ 掲載は本人・保護者の許可を得たうえで行います。</p>
+  <p style="margin:16px 0 0;font-size:13px;color:var(--sub);text-align:center">※ 掲載は<wbr>本人・保護者の<wbr>許可を<wbr>得たうえで<wbr>行います。</p>
 </div>
 </section>
 
@@ -501,14 +504,14 @@ fbq('track','PageView');
 <style>.wy h3{font-size:22px;line-height:1.5}.wy p{margin:10px 0 0;font-size:14px}.wy .kid{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wy .kid div{background:#fff;border:1.5px dashed var(--ink);border-radius:16px 16px 16px 2px;padding:12px 16px;font-family:'Yomogi',sans-serif;font-size:16px;line-height:1.6}@media(max-width:640px){.wy .kid{grid-template-columns:1fr}}</style>
 <section id="why" class="sec wy" style="background:var(--blue3);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
 <div class="in">
-  <div class="ttl"><span class="lab">女の子の保護者さまへ</span><h2>そして、先生は全員女性です。</h2><p>「うちの子、先生に質問できないんです」。まいるーむは、そんなご相談から始まりました。<br class="sp-none">勉強の進め方と同じくらい、安心して話せる相手であることを大切にしています。</p></div>
+  <div class="ttl"><span class="lab">女の子の<wbr>保護者さまへ</span><h2>そして、<wbr>先生は<wbr>全員女性です。</h2><p>「うちの<wbr>子、<wbr>先生に<wbr>質問できないんです」。<wbr>まいるーむは、<wbr>そんな<wbr>ご相談から<wbr>始まりました。<br class="sp-none">勉強の<wbr>進め方と<wbr>同じ<wbr>くらい、<wbr>安心して<wbr>話せる<wbr>相手である<wbr>ことを<wbr>大切に<wbr>しています。</p></div>
   <div class="grid g3" style="margin-top:44px">
-    <div class="card r1"><h3>「わからない」を、<br>そのまま言える</h3><p>年の近いお姉さんのような先生と1対1。みんなの前で間違える心配がないので、わからないところを自分から言いやすくなります。</p></div>
-    <div class="card r2"><h3>勉強以外の気持ちも、<br>話しやすい</h3><p>友だちのこと、部活のこと、将来のこと。女性の先生だから話しやすいこともあります。必要に応じて塾長にもつなぎます。</p></div>
-    <div class="card r3"><h3>先生は、選べて<br>替えられる</h3><p>面談で2名の先生をご提案し、体験で相性を確かめてから担当を決めます。合わないと感じたら、無料で変更できます。</p></div>
+    <div class="card r1"><h3>「わからない」を、<br>そのまま<wbr>言える</h3><p>年の<wbr>近い<wbr>お姉さんのような<wbr>先生と<wbr>1対1。<wbr>みんなの<wbr>前で<wbr>間違える<wbr>心配が<wbr>ないので、<wbr>わからない<wbr>ところを<wbr>自分から<wbr>言いやすくなります。</p></div>
+    <div class="card r2"><h3>勉強以外の<wbr>気持ちも、<br>話しやすい</h3><p>友だちの<wbr>こと、<wbr>部活の<wbr>こと、<wbr>将来の<wbr>こと。<wbr>女性の<wbr>先生だから<wbr>話しやすいことも<wbr>あります。<wbr>必要に<wbr>応じて<wbr>塾長にも<wbr>つなぎます。</p></div>
+    <div class="card r3"><h3>先生は、<wbr>選べて<br>替えられる</h3><p>面談で<wbr>2名の<wbr>先生を<wbr>ご提案し、<wbr>体験で<wbr>相性を<wbr>確かめてから<wbr>担当を<wbr>決めます。<wbr>合わないと<wbr>感じたら、<wbr>無料で<wbr>変更できます。</p></div>
   </div>
-  <div class="kid"><div>男の先生だと緊張して、わからなくても「わかった」って言っちゃう</div><div>みんなの前で間違えるのが、ちょっとこわい</div></div>
-  <p style="margin:12px 0 0;font-size:13px;color:var(--sub);text-align:center">女の子たちが抱えがちな気持ちです。</p>
+  <div class="kid"><div>男の<wbr>先生だと<wbr>緊張して、<wbr>わからなくても<wbr>「わかった」って<wbr>言っちゃう</div><div>みんなの<wbr>前で<wbr>間違えるのが、<wbr>ちょっと<wbr>こわい</div></div>
+  <p style="margin:12px 0 0;font-size:13px;color:var(--sub);text-align:center">女の子たちが<wbr>抱えが<wbr>ちな<wbr>気持ちです。</p>
 </div>
 </section>
 
@@ -518,15 +521,15 @@ fbq('track','PageView');
 <div class="in">
   <div class="ph"><img src="img/yonaha-portrait.jpg" alt="まいるーむ 塾長 與那覇あかり"><p style="margin:16px 0 0;font-size:14px"><b style="font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px">まいるーむ 塾長</b>　與那覇 あかり</p></div>
   <div>
-    <span class="lab">塾長からのメッセージ</span>
-    <h2>周りに流されず、<br class="sp-none">自分らしい未来を選べる女の子を増やしたい。</h2>
+    <span class="lab">塾長からの<wbr>メッセージ</span>
+    <h2>周りに<wbr>流されず、<br class="sp-none">自分らしい<wbr>未来を<wbr>選べる<wbr>女の子を<wbr>増やしたい。</h2>
     <blockquote>
-      <p>私自身、学生時代は自分に自信がなく、自分の軸を持てずに、周りの意見や環境に左右されてしまうことがありました。</p>
-      <p>本当はどうしたいのか、自分は何をしたいのかを考えても、自分で決断することができず、周りに合わせてしまうこともありました。</p>
-      <p>だからこそ、今の学生には同じような思いをしてほしくないと考えています。</p>
-      <p>勉強を通して学力を身につけることはもちろん大切ですが、それと同じくらい、自分自身を認めること、自分の考えを持つこと、自分の意思で選択することも大切だと思います。</p>
-      <p>この塾では、女性講師が一人ひとりに寄り添い、安心して自分を表現できる環境をつくりたいと考えています。</p>
-      <p>そして、勉強だけでなく、物事の捉え方や考え方を育てることで、どんな自分でも自信を持ち、周りに流されず、自分らしい未来を選択できる女の子を増やしていきたいです。</p>
+      <p>私自身、<wbr>学生時代は<wbr>自分に<wbr>自信が<wbr>なく、<wbr>自分の<wbr>軸を<wbr>持てずに、<wbr>周りの<wbr>意見や<wbr>環境に<wbr>左右されてしまうことが<wbr>ありました。</p>
+      <p>本当は<wbr>どうしたいのか、<wbr>自分は<wbr>何を<wbr>したいのかを<wbr>考えても、<wbr>自分で<wbr>決断する<wbr>ことが<wbr>できず、<wbr>周りに<wbr>合わせてしまうことも<wbr>ありました。</p>
+      <p>だからこそ、<wbr>今の<wbr>学生には<wbr>同じような<wbr>思いを<wbr>してほしくないと<wbr>考えています。</p>
+      <p>勉強を<wbr>通して<wbr>学力を<wbr>身に<wbr>つける<wbr>ことは<wbr>もちろん<wbr>大切ですが、<wbr>それと<wbr>同じ<wbr>くらい、<wbr>自分<wbr>自身を<wbr>認める<wbr>こと、<wbr>自分の<wbr>考えを<wbr>持つこと、<wbr>自分の<wbr>意思で<wbr>選択する<wbr>ことも<wbr>大切だと<wbr>思います。</p>
+      <p>この<wbr>塾では、<wbr>女性講師が<wbr>一人ひとりに<wbr>寄り添い、<wbr>安心して<wbr>自分を<wbr>表現できる<wbr>環境を<wbr>つくりたいと<wbr>考えています。</p>
+      <p>そして、<wbr>勉強だけでなく、<wbr>物事の<wbr>捉え方や<wbr>考え方を<wbr>育てる<wbr>ことで、<wbr>どんな<wbr>自分でも<wbr>自信を<wbr>持ち、<wbr>周りに<wbr>流されず、<wbr>自分らしい<wbr>未来を<wbr>選択できる<wbr>女の子を<wbr>増やしていきたいです。</p>
     </blockquote>
   </div>
 </div>
@@ -536,12 +539,12 @@ fbq('track','PageView');
 <style>.tf .s{text-align:center}.tf .n{display:inline-flex;width:48px;height:48px;border-radius:50%;background:var(--hi);align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:22px}.tf h3{font-size:20px;margin-top:10px}.tf p{margin:8px 0 0;font-size:14px;text-align:left}</style>
 <section class="sec tf">
 <div class="in">
-  <div class="ttl"><span class="lab">無料体験までの流れ</span><h2>迷ったら、まず体験！</h2><p>体験授業＋1週間の課題をお試し。合わなければそのまま終了でOKです。</p></div>
+  <div class="ttl"><span class="lab">無料体験までの<wbr>流れ</span><h2>迷ったら、<wbr>まず<wbr>体験！</h2><p>体験授業＋1週間の<wbr>課題を<wbr>お試し。<wbr>合わなければ<wbr>そのまま<wbr>終了で<wbr>OKです。</p></div>
   <div class="grid g4" style="margin-top:44px">
-    <div class="card s r1"><span class="n">1</span><h3>お申し込み</h3><p>LINEまたはフォームから、学年と困っていることを一言。24時間以内にご連絡します。</p></div>
-    <div class="card s r2"><span class="n">2</span><h3>オンライン面談（60分）</h3><p>お子さまの性格・学習状況を伺い、相性の良さそうな先生を2名ご提案します。</p></div>
-    <div class="card s r3"><span class="n">3</span><h3>体験授業＋課題を1週間</h3><p>60分の体験授業と、実際に課題が届く1週間。続けられるか、ご家庭で判断できます。</p></div>
-    <div class="card s r2"><span class="n">4</span><h3>ご入会</h3><p>納得いただけた場合のみ。無理な勧誘はいたしません。</p></div>
+    <div class="card s r1"><span class="n">1</span><h3>お申し込み</h3><p>LINEまたは<wbr>フォームから、<wbr>学年と<wbr>困っている<wbr>ことを<wbr>一言。<wbr>24時間以内に<wbr>ご連絡します。</p></div>
+    <div class="card s r2"><span class="n">2</span><h3>オンライン面談<wbr>（60分）</h3><p>お子さまの<wbr>性格・学習状況を<wbr>伺い、<wbr>相性の<wbr>良さそうな<wbr>先生を<wbr>2名ご提案します。</p></div>
+    <div class="card s r3"><span class="n">3</span><h3>体験授業＋課題を<wbr>1週間</h3><p>60分の<wbr>体験授業と、<wbr>実際に<wbr>課題が<wbr>届く<wbr>1週間。<wbr>続けられるか、<wbr>ご家庭で<wbr>判断できます。</p></div>
+    <div class="card s r2"><span class="n">4</span><h3>ご入会</h3><p>納得いただけた<wbr>場合のみ。<wbr>無理な<wbr>勧誘は<wbr>いたしません。</p></div>
   </div>
 </div>
 </section>
@@ -550,9 +553,9 @@ fbq('track','PageView');
 <style>.nt .c{background:#fff;border:1.5px solid var(--ink);border-radius:20px 4px 20px 4px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}.nt .c img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-bottom:1.5px solid var(--ink)}.nt .c .ph{width:100%;aspect-ratio:1.91/1;background:var(--blue3);display:flex;align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;color:var(--blue);font-size:22px;border-bottom:1.5px solid var(--ink)}.nt .b{padding:18px 20px}.nt h3{font-size:18px;line-height:1.5}.nt time{font-family:'Zen Kurenaido',sans-serif;font-size:14px;color:var(--sub)}.nt p{margin:8px 0 0;font-size:13px;color:var(--sub)}.nt .empty{text-align:center;padding:36px;background:#fff;border:1.5px dashed var(--ink);border-radius:20px 4px 20px 4px;font-size:15px}</style>
 <section id="note" class="sec nt" style="background:var(--blue3)">
 <div class="in">
-  <div class="ttl"><span class="lab">まいるーむのnote</span><h2>先生たちの、ノートのつづき。</h2><p>勉強のこと、女の子の気持ちのこと、おうちでの関わり方。noteで発信しています。</p></div>
-  <div class="grid g3" id="note-list" style="margin-top:40px"><div class="empty" style="grid-column:1/-1">記事を読み込んでいます…</div></div>
-  <div style="text-align:center;margin-top:28px"><a href="https://note.com/myroom_juku" target="_blank" rel="noopener" class="btn btn-o">noteで記事をもっと読む</a></div>
+  <div class="ttl"><span class="lab">まいるーむの<wbr>note</span><h2>先生たちの、<wbr>ノートの<wbr>つづき。</h2><p>勉強の<wbr>こと、<wbr>女の子の<wbr>気持ちの<wbr>こと、<wbr>おうちでの<wbr>関わり方。<wbr>noteで<wbr>発信しています。</p></div>
+  <div class="grid g3" id="note-list" style="margin-top:40px"><div class="empty" style="grid-column:1/-1">記事を<wbr>読み込んでいます…</div></div>
+  <div style="text-align:center;margin-top:28px"><a href="https://note.com/myroom_juku" target="_blank" rel="noopener" class="btn btn-o">noteで<wbr>記事を<wbr>もっと<wbr>読む</a></div>
 </div>
 </section>
 
@@ -560,21 +563,21 @@ fbq('track','PageView');
 <style>.fq .cat{font-family:'Yomogi',sans-serif;font-size:20px;color:var(--blue);margin:36px 0 12px}.fq details{border:1.5px solid var(--ink);border-radius:16px 4px 16px 4px;margin-bottom:10px;background:#fff}.fq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 20px;font-weight:500;font-size:15px;position:relative;display:flex;align-items:center;gap:12px}.fq summary::-webkit-details-marker{display:none}.fq summary::before{content:"Q";flex:none;display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--hi);align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:16px}.fq summary::after{content:"＋";position:absolute;right:18px;top:14px;color:var(--blue);font-family:'Yomogi',sans-serif;font-size:20px}.fq details[open] summary::after{content:"－"}.fq details p{margin:0;padding:0 20px 16px 60px;font-size:14px;color:var(--sub)}</style>
 <section id="faq" class="sec fq" style="background:#fff;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)">
 <div class="in" style="max-width:860px">
-  <div class="ttl"><span class="lab">Q&amp;A</span><h2>よくあるご質問</h2></div>
-  <div class="cat">無料体験について</div>
-  <details open><summary>体験だけで入塾しなくても大丈夫ですか？</summary><p>はい。無理な勧誘はいたしません。体験授業と1週間の課題をお試しいただき、ご家庭でご判断ください。</p></details>
-  <details><summary>人見知りで、画面越しでも話せるか不安です。</summary><p>最初はチャットでのやりとりから始めることもできます。体験授業は保護者さま同席でも大丈夫です。</p></details>
-  <div class="cat">授業・先生について</div>
-  <details><summary>本当に先生は全員女性ですか？</summary><p>はい。在籍する講師は全員女性です。事務スタッフを含め、お子さまと接するのは女性のみです。</p></details>
-  <details><summary>先生と合わなかった場合は？</summary><p>最初の3回以内であれば無料で変更できます。その後もLINEでご相談いただければ対応します。</p></details>
-  <details><summary>授業を欠席した場合は？</summary><p>前日までのご連絡で振替できます。当日の体調不良などもLINEでご相談ください。</p></details>
-  <details><summary>学校に行けていない時期でも受講できますか？</summary><p>受講できます。生活リズムに合わせて授業時間と課題量を調整します。まず面談でご相談ください。</p></details>
-  <details><summary>課題は、必ず全部やらないといけませんか？</summary><p>課題は週3回の配信が基本です。出せない日があっても問題ありません。提出率は週次レポートでお伝えし、無理のない量に調整します。もっと取り組みたい場合は、週5回にすることもできます。</p></details>
-  <div class="cat">費用・環境について</div>
-  <details><summary>月謝以外にかかる費用はありますか？</summary><p>入会金のみです（現在は開校記念キャンペーンで0円）。教材費・システム利用料は0円。季節講習・追加授業は希望者のみです。</p></details>
-  <details><summary>受講に必要なものは何ですか？</summary><p>授業はパソコンまたはタブレット（カメラ・マイク付き）で受けていただきます。課題の提出はスマホのLINEからで大丈夫です。接続方法は保護者さま向けの手順書と初回サポートでご案内します。</p></details>
-  <details><summary>小学1〜3年生でも大丈夫ですか？</summary><p>はい。低学年は60分授業と週3回・5分の課題で、「先生と話すのが楽しい」「勉強は怖くない」を最初に作ります。課題の提出は保護者さまのスマホからで、声かけをお願いしています。</p></details>
-  <details><summary>高校生でも入塾できますか？</summary><p>まいるーむの対象は小1〜中3です。高校生の方は、まずLINEまたはフォームからお問い合わせください。ご状況に合わせてご案内します。</p></details>
+  <div class="ttl"><span class="lab">Q&amp;A</span><h2>よく<wbr>ある<wbr>ご質問</h2></div>
+  <div class="cat">無料体験に<wbr>ついて</div>
+  <details open><summary>体験だけで<wbr>入塾しなくても<wbr>大丈夫ですか？</summary><p>はい。<wbr>無理な<wbr>勧誘は<wbr>いたしません。<wbr>体験授業と<wbr>1週間の<wbr>課題を<wbr>お試しいただき、<wbr>ご家庭で<wbr>ご判断ください。</p></details>
+  <details><summary>人見知りで、<wbr>画面越しでも<wbr>話せるか<wbr>不安です。</summary><p>最初は<wbr>チャットでの<wbr>やりとりから<wbr>始める<wbr>ことも<wbr>できます。<wbr>体験授業は<wbr>保護者さま同席でも<wbr>大丈夫です。</p></details>
+  <div class="cat">授業・先生に<wbr>ついて</div>
+  <details><summary>本当に<wbr>先生は<wbr>全員女性ですか？</summary><p>はい。<wbr>在籍する<wbr>講師は<wbr>全員女性です。<wbr>事務スタッフを<wbr>含め、<wbr>お子さまと<wbr>接するのは<wbr>女性のみです。</p></details>
+  <details><summary>先生と<wbr>合わなかった<wbr>場合は？</summary><p>最初の<wbr>3回以内であれば<wbr>無料で<wbr>変更できます。<wbr>その後も<wbr>LINEで<wbr>ご相談いただければ<wbr>対応します。</p></details>
+  <details><summary>授業を<wbr>欠席した<wbr>場合は？</summary><p>前日までの<wbr>ご連絡で<wbr>振替できます。<wbr>当日の<wbr>体調不良なども<wbr>LINEで<wbr>ご相談ください。</p></details>
+  <details><summary>学校に<wbr>行けていない<wbr>時期でも<wbr>受講できますか？</summary><p>受講できます。<wbr>生活リズムに<wbr>合わせて<wbr>授業時間と<wbr>課題量を<wbr>調整します。<wbr>まず<wbr>面談で<wbr>ご相談ください。</p></details>
+  <details><summary>課題は、<wbr>必ず<wbr>全部やらないと<wbr>いけませんか？</summary><p>課題は<wbr>週3回の<wbr>配信が<wbr>基本です。<wbr>出せない<wbr>日が<wbr>あっても<wbr>問題ありません。<wbr>提出率は<wbr>週次レポートで<wbr>お伝えし、<wbr>無理の<wbr>ない<wbr>量に<wbr>調整します。<wbr>もっと<wbr>取り組みたい<wbr>場合は、<wbr>週5回に<wbr>する<wbr>ことも<wbr>できます。</p></details>
+  <div class="cat">費用・環境に<wbr>ついて</div>
+  <details><summary>月謝以外に<wbr>かかる<wbr>費用は<wbr>ありますか？</summary><p>入会金のみです<wbr>（現在は<wbr>開校記念キャンペーンで<wbr>0円）。<wbr>教材費・システム利用料は<wbr>0円。<wbr>季節講習・追加授業は<wbr>希望者のみです。</p></details>
+  <details><summary>受講に<wbr>必要な<wbr>ものは<wbr>何ですか？</summary><p>授業は<wbr>パソコンまたは<wbr>タブレット<wbr>（カメラ・マイク付き）で<wbr>受けていただきます。<wbr>課題の<wbr>提出は<wbr>スマホの<wbr>LINEからで<wbr>大丈夫です。<wbr>接続方法は<wbr>保護者さま向けの<wbr>手順書と<wbr>初回サポートで<wbr>ご案内します。</p></details>
+  <details><summary>小学1〜3年生でも<wbr>大丈夫ですか？</summary><p>はい。<wbr>低学年は<wbr>60分授業と<wbr>週3回・5分の<wbr>課題で、<wbr>「先生と<wbr>話すのが<wbr>楽しい」<wbr>「勉強は<wbr>怖くない」を<wbr>最初に<wbr>作ります。<wbr>課題の<wbr>提出は<wbr>保護者さまの<wbr>スマホからで、<wbr>声かけを<wbr>お願いしています。</p></details>
+  <details><summary>高校生でも<wbr>入塾できますか？</summary><p>まいるーむの<wbr>対象は<wbr>小1〜中3です。<wbr>高校生の<wbr>方は、<wbr>まず<wbr>LINEまたは<wbr>フォームから<wbr>お問い合わせ<wbr>ください。<wbr>ご状況に<wbr>合わせて<wbr>ご案内します。</p></details>
 </div>
 </section>
 
@@ -582,9 +585,9 @@ fbq('track','PageView');
 <style>.cta{background:var(--blue);color:#fff;padding:72px 0;text-align:center}.cta h2{color:#fff;font-size:34px}.cta p{margin:12px 0 0;font-size:15px}.cta .b{display:flex;gap:14px;justify-content:center;margin-top:30px;flex-wrap:wrap}.cta .btn{min-height:60px;padding:0 36px;font-size:18px;box-shadow:4px 4px 0 rgba(0,0,0,.25)}.cta .btn-w{background:var(--hi);color:var(--ink)}</style>
 <section id="contact" class="cta">
 <div class="in">
-  <h2>まずは、無料体験からお試しください。</h2>
-  <p>入塾を決めていなくても大丈夫です。料金や先生との相性など、何でもご相談ください。<br>受付時間 10:00〜21:00（年中無休）／24時間以内にご返信します</p>
-  <div class="b"><a href="https://lin.ee/Wj2ec7i" class="btn btn-l">LINEで相談する</a><a href="#form" class="btn btn-w">無料体験・資料請求フォーム</a></div>
+  <h2>まずは、<wbr>無料体験から<wbr>お試しください。</h2>
+  <p>入塾を<wbr>決めていなくても<wbr>大丈夫です。<wbr>料金や<wbr>先生との<wbr>相性など、<wbr>何でも<wbr>ご相談ください。<br>受付時間 10:00〜21:00<wbr>（年中無休）<wbr>／24時間以内に<wbr>ご返信します</p>
+  <div class="b"><a href="https://lin.ee/Wj2ec7i" class="btn btn-l">LINEで<wbr>相談する</a><a href="#form" class="btn btn-w">無料体験・資料請求フォーム</a></div>
 </div>
 </section>
 
@@ -597,23 +600,23 @@ fbq('track','PageView');
     <div style="display:flex;flex-direction:column;gap:20px">
       <div><label for="f-want">ご希望内容<span class="req">必須</span></label><select id="f-want" name="want"><option>無料体験授業を申し込む</option><option>資料を請求する</option><option>まず相談したい</option></select></div>
       <div class="row">
-        <div><label for="f-name">保護者さまのお名前<span class="req">必須</span></label><input id="f-name" type="text" placeholder="例：山田 花子" required></div>
-        <div><label for="f-kana">ふりがな<span class="req">必須</span></label><input id="f-kana" type="text" placeholder="例：やまだ はなこ" required></div>
+        <div><label for="f-name">保護者さまの<wbr>お名前<span class="req">必須</span></label><input id="f-name" type="text" placeholder="例：山田 花子" required></div>
+        <div><label for="f-kana">ふりが<wbr>な<span class="req">必須</span></label><input id="f-kana" type="text" placeholder="例：やまだ はなこ" required></div>
       </div>
       <div class="row">
         <div><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" type="email" placeholder="例：example@mail.com" required></div>
         <div><label for="f-tel">電話番号</label><input id="f-tel" type="tel" placeholder="例：090-0000-0000"></div>
       </div>
       <div class="row">
-        <div><label for="f-grade">お子さまの学年<span class="req">必須</span></label><select id="f-grade"><option>小学1年</option><option>小学2年</option><option>小学3年</option><option>小学4年</option><option>小学5年</option><option>小学6年</option><option>中学1年</option><option>中学2年</option><option>中学3年</option><option>高校生・その他</option></select></div>
-        <div><label for="f-pref">お住まいの都道府県</label><input id="f-pref" type="text" placeholder="例：栃木県"></div>
+        <div><label for="f-grade">お子さまの<wbr>学年<span class="req">必須</span></label><select id="f-grade"><option>小学1年</option><option>小学2年</option><option>小学3年</option><option>小学4年</option><option>小学5年</option><option>小学6年</option><option>中学1年</option><option>中学2年</option><option>中学3年</option><option>高校生・その他</option></select></div>
+        <div><label for="f-pref">お住まいの<wbr>都道府県</label><input id="f-pref" type="text" placeholder="例：栃木県"></div>
       </div>
-      <div><label for="f-msg">ご相談内容・ご質問（任意）</label><textarea id="f-msg" rows="4" placeholder="例：数学の点数が下がっていて、家でも勉強しません"></textarea></div>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:400;font-size:13px"><input type="checkbox" style="width:auto" required><span><a href="#privacy">プライバシーポリシー</a>に同意する</span></label>
+      <div><label for="f-msg">ご相談内容・ご質問<wbr>（任意）</label><textarea id="f-msg" rows="4" placeholder="例：数学の点数が下がっていて、家でも勉強しません"></textarea></div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;font-size:13px"><input type="checkbox" style="width:auto" required><span><a href="#privacy">プライバシーポリシー</a>に<wbr>同意する</span></label>
       <button type="submit" class="btn btn-b" style="min-height:60px;font-size:18px">送信する</button>
       <input type="text" id="f-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div class="done" id="done" role="status">お申し込みありがとうございます。24時間以内にご登録のメールアドレスへご連絡いたします。<br><a href="#" id="bk-reopen" style="color:var(--ink)">面談の日時を選ぶ</a></div>
-      <div class="done" id="ferr" role="alert" style="background:#FDE3E3">送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。</div>
+      <div class="done" id="done" role="status">お申し込み<wbr>ありがとう<wbr>ございます。<wbr>24時間以内に<wbr>ご登録の<wbr>メールアドレスへ<wbr>ご連絡いたします。<br><a href="#" id="bk-reopen" style="color:var(--ink)">面談の<wbr>日時を<wbr>選ぶ</a></div>
+      <div class="done" id="ferr" role="alert" style="background:#FDE3E3">送信できませんでした。<wbr>通信環境を<wbr>ご確認の<wbr>うえ、<wbr>もう<wbr>一度<wbr>お試しください。</div>
     </div>
   </form>
 </div>
@@ -624,9 +627,9 @@ fbq('track','PageView');
 <style>.ft{background:var(--ink);color:#EADDE0;padding:48px 0 100px;font-size:13px}.ft a{color:#D5D7E0;text-decoration:none}.ft a:hover{text-decoration:underline}.ft .in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}.ft ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.ft h4{color:#fff;font-size:16px}@media(max-width:640px){.ft .in{grid-template-columns:1fr}}</style>
 <footer class="ft">
 <div class="in">
-  <div><img src="img/logo.png" alt="まいるーむ" width="120" height="120" style="border-radius:50%;background:#fff;margin-bottom:10px"><div style="color:#fff;font-family:'Yomogi',sans-serif;font-size:26px">まいるーむ</div><p style="margin:8px 0 0">女性講師専門のオンライン学習塾<br>小学1年生〜中学3年生の女子生徒対象</p></div>
-  <div><h4>メニュー</h4><ul><li><a href="#about">まいるーむって？</a></li><li><a href="#teacher">先生たち</a></li><li><a href="#flow">1週間の流れ</a></li><li><a href="#course">コース</a></li><li><a href="#faq">よくある質問</a></li><li><a href="https://note.com/myroom_juku" target="_blank" rel="noopener">note（ブログ）</a></li></ul></div>
-  <div><h4>その他</h4><ul><li><a href="#form">無料体験・資料請求</a></li><li><a href="#contact">講師募集</a></li><li><a href="#privacy" id="privacy">プライバシーポリシー</a></li><li><a href="#contact">特定商取引法に基づく表記</a></li></ul></div>
+  <div><img src="img/logo.png" alt="まいるーむ" width="120" height="120" style="border-radius:50%;background:#fff;margin-bottom:10px"><div style="color:#fff;font-family:'Yomogi',sans-serif;font-size:26px">まいるーむ</div><p style="margin:8px 0 0">女性講師専門の<wbr>オンライン学習塾<br>小学1年生〜中学3年生の<wbr>女子生徒対象</p></div>
+  <div><h4>メニュー</h4><ul><li><a href="#about">まいるーむって？</a></li><li><a href="#teacher">先生たち</a></li><li><a href="#flow">1週間の<wbr>流れ</a></li><li><a href="#course">コース</a></li><li><a href="#faq">よく<wbr>ある<wbr>質問</a></li><li><a href="https://note.com/myroom_juku" target="_blank" rel="noopener">note<wbr>（ブログ）</a></li></ul></div>
+  <div><h4>その<wbr>他</h4><ul><li><a href="#form">無料体験・資料請求</a></li><li><a href="#contact">講師募集</a></li><li><a href="#privacy" id="privacy">プライバシーポリシー</a></li><li><a href="#contact">特定商取引法に<wbr>基づく<wbr>表記</a></li></ul></div>
 </div>
 <p class="in" style="margin:36px auto 0;display:block;color:#B9A7AE">© 2026 まいるーむ All rights reserved.</p>
 </footer>
@@ -662,24 +665,24 @@ fbq('track','PageView');
   <div class="bx">
     <button type="button" class="x" id="bk-x" aria-label="閉じる">×</button>
     <div id="bk-step1">
-      <div class="bkh"><img src="img/yonaha-pc.jpg" alt=""><div><h3 id="bk-ttl">つづけて、面談の日時を選べます</h3><p class="sub">塾長 與那覇とのオンライン個別面談（<span id="bk-min">60</span>分・無料）</p></div></div>
-      <p id="bk-lead" style="font-size:14px;margin:14px 0 0">お子さまのこと、勉強のこと、何でもお聞かせください。</p>
-      <div id="bk-load" class="lb">空いている日時を確認しています…</div>
+      <div class="bkh"><img src="img/yonaha-pc.jpg" alt=""><div><h3 id="bk-ttl">つづけて、<wbr>面談の<wbr>日時を<wbr>選べます</h3><p class="sub">塾長 與那覇との<wbr>オンライン個別面談<wbr>（<span id="bk-min">60</span>分・無料）</p></div></div>
+      <p id="bk-lead" style="font-size:14px;margin:14px 0 0">お子さまの<wbr>こと、<wbr>勉強の<wbr>こと、<wbr>何でも<wbr>お聞かせ<wbr>ください。</p>
+      <div id="bk-load" class="lb">空いている<wbr>日時を<wbr>確認しています…</div>
       <div id="bk-body" hidden>
-        <div class="lb">1. 日にちを選ぶ</div>
+        <div class="lb">1. 日に<wbr>ちを<wbr>選ぶ</div>
         <div class="days" id="bk-days"></div>
-        <div class="lb">2. 時間を選ぶ</div>
+        <div class="lb">2. 時間を<wbr>選ぶ</div>
         <div class="tms" id="bk-tms"></div>
         <div class="pick" id="bk-pick" hidden></div>
         <div class="msg" id="bk-msg" role="alert" hidden></div>
         <div class="act"><button type="button" class="btn btn-b" id="bk-go" disabled>この日時で予約する</button><button type="button" class="later" id="bk-later">あとで決める</button></div>
-        <p class="sub" style="margin-top:12px">Google Meet で行います。予約後、ご登録のメールアドレスに参加用のご案内が届きます。</p>
+        <p class="sub" style="margin-top:12px">Google Meet で<wbr>行います。<wbr>予約後、<wbr>ご登録の<wbr>メールアドレスに<wbr>参加用の<wbr>ご案内が<wbr>届きます。</p>
       </div>
     </div>
     <div id="bk-step2" class="ok" hidden>
-      <h3>ご予約ありがとうございます</h3>
+      <h3>ご予約<wbr>ありがとう<wbr>ございます</h3>
       <div class="when" id="bk-when"></div>
-      <p style="font-size:14px;margin:0">ご登録のメールアドレスに、Google カレンダーの招待（Google Meet の参加リンク付き）をお送りしました。当日はそちらからご参加ください。</p>
+      <p style="font-size:14px;margin:0">ご登録の<wbr>メールアドレスに、<wbr>Google カレンダーの<wbr>招待<wbr>（Google Meet の<wbr>参加リンク付き）を<wbr>お送りしました。<wbr>当日は<wbr>そちらから<wbr>ご参加ください。</p>
       <div class="act" style="justify-content:center"><button type="button" class="btn btn-b" id="bk-close" style="flex:0 1 220px">閉じる</button></div>
     </div>
   </div>
@@ -687,7 +690,7 @@ fbq('track','PageView');
 
 <!-- 追従CTA（スマホ） -->
 <style>.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1.5px solid var(--ink);padding:8px 12px;display:flex;gap:8px}.sticky .btn{flex:1 1 0;min-height:48px;font-size:15px;padding:0 10px;box-shadow:none}@media(min-width:861px){.sticky{display:none}}</style>
-<div class="sticky"><a href="https://lin.ee/Wj2ec7i" class="btn btn-l">LINEで相談</a><a href="#form" class="btn btn-b">無料体験</a></div>
+<div class="sticky"><a href="https://lin.ee/Wj2ec7i" class="btn btn-l">LINEで<wbr>相談</a><a href="#form" class="btn btn-b">無料体験</a></div>
 
 <script>
 
