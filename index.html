@@ -228,6 +228,124 @@ fbq('track','PageView');
 </div>
 </section>
 
+<!-- 私の部屋ボード（準備中） -->
+<style>
+.bd .in{max-width:1100px}
+.bd-wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;align-items:center;margin-top:44px}
+.bd-mock{position:relative;padding:0 0 72px}
+.bd-win{background:#fff;border:1.5px solid var(--ink);border-radius:18px 6px 18px 6px;overflow:hidden;box-shadow:0 10px 30px rgba(43,47,58,.12);transform:rotate(-.6deg)}
+.bd-bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1.5px solid var(--ink);background:var(--paper)}.bd-bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);display:block}
+.bd-top{display:flex;align-items:center;gap:12px;background:var(--blue3);padding:12px 16px}
+.bd-top img{width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--blue);padding:3px;flex:none}
+.bd-top small{display:block;font-family:'Zen Kurenaido',sans-serif;font-size:12px;color:var(--sub);line-height:1.3}
+.bd-top b{font-family:'Yomogi',sans-serif;font-weight:400;font-size:24px;line-height:1.3;background:linear-gradient(transparent 60%,var(--hi) 60%)}
+.bd-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px;padding:12px;background:#FFFBF6}
+.bd-col{display:grid;gap:10px;align-content:start}
+.bd-p{background:#fff;border:1.2px solid #EFD9CE;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.6}
+.bd-p h4{font-family:'Yomogi',sans-serif;font-weight:400;font-size:15px;margin:0 0 4px}
+.bd-buddy{display:flex;align-items:center;gap:8px}.bd-buddy img{width:56px;height:56px;flex:none}
+.bd-say{background:var(--blue3);border-radius:12px;padding:6px 10px;font-size:12px;line-height:1.5}
+.bd-rf{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed #EFD9CE}.bd-rf:last-child{border:0}
+.bd-chip{flex:none;font-size:10px;border-radius:999px;padding:0 8px;border:1px solid var(--blue);color:var(--blue);background:#fff}.bd-chip.on{background:var(--blue);color:#fff}
+.bd-gl{display:flex;gap:6px;align-items:baseline;padding:2px 0}.bd-gl span{font-family:'Yomogi',sans-serif;color:var(--blue);font-size:15px;width:14px;flex:none}
+.bd-q{border:1px solid #EFD9CE;border-radius:10px;padding:7px 9px;margin-top:6px}
+.bd-qh{display:flex;gap:6px;align-items:baseline}.bd-qh em{font-style:normal;font-family:'Yomogi',sans-serif;color:#2a8a80;flex:none}
+.bd-ans{margin-top:5px;height:58px;border-radius:6px;background:#fffdf6 repeating-linear-gradient(transparent 0 18px,#d9e7f4 18px 19.5px);position:relative;overflow:hidden}
+.bd-ans-h{height:auto;padding:2px 4px;background-color:#fffdf6;background-image:linear-gradient(#e3eef8 1px,transparent 1px),linear-gradient(90deg,#e3eef8 1px,transparent 1px);background-size:16px 16px}.bd-hissan{display:block;width:100%;max-width:300px;height:auto}
+.bd-ans span{position:absolute;left:20px;top:6px;font-family:'Yomogi',sans-serif;font-size:30px;line-height:1.3;color:#2b2b2b;transform:rotate(-3deg)}
+.bd-memo{display:inline-block;margin-top:6px;background:var(--hi);border-radius:6px;padding:1px 8px;font-size:11px}
+.bd-phone{position:absolute;right:-14px;bottom:0;width:150px;background:#fff;border:1.5px solid var(--ink);border-radius:22px;padding:14px 9px 12px;box-shadow:0 10px 24px rgba(43,47,58,.16);transform:rotate(3deg)}
+.bd-phone:before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:#D5D0C0;margin:-4px auto 8px}
+.bd-phone .bd-p{padding:7px 8px;font-size:10.5px}.bd-phone .bd-p h4{font-size:13px}.bd-phone .bd-p+.bd-p{margin-top:6px}
+.bd-cap{margin:8px 0 0 6px;font-size:12px;color:var(--sub)}
+.bd-ft{display:grid;gap:14px}
+.bd-f{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--ink);border-radius:16px 4px 16px 4px;padding:16px 18px}
+.bd-f>span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--hi);display:flex;align-items:center;justify-content:center;font-family:'Yomogi',sans-serif;font-size:18px}
+.bd-f b{display:block;font-family:'Yomogi',sans-serif;font-weight:400;font-size:18px;line-height:1.45}
+.bd-f p{margin:4px 0 0;font-size:14px;line-height:1.8}
+.bd-f .bd-ch{display:flex;gap:2px;margin-top:6px}.bd-f .bd-ch img{width:44px;height:44px}
+.bd-first{margin-top:44px;background:var(--blue3);border:1.5px solid var(--ink);border-radius:20px 4px 20px 4px;padding:28px 28px 24px}
+.bd-first h3{font-size:24px;text-align:center}.bd-first>p{text-align:center;margin:6px 0 0;color:var(--sub);font-size:14px}
+.bd-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 0;padding:0;list-style:none;counter-reset:bds}
+.bd-steps li{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:14px 4px 14px 4px;padding:14px 12px 12px;text-align:center;font-size:14px;line-height:1.6}
+.bd-steps li:before{counter-increment:bds;content:counter(bds);display:block;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--blue);color:#fff;font-family:'Yomogi',sans-serif;line-height:30px}
+.bd-steps li+li:after{content:"→";position:absolute;left:-14px;top:50%;transform:translate(-50%,-50%);color:var(--blue);font-family:'Yomogi',sans-serif;font-size:18px}
+.bd-steps b{display:block;font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px}.bd-steps small{display:block;color:var(--sub);font-size:12px}
+.bd-dev{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.bd-dev div{background:#fff;border:1.5px dashed var(--ink);border-radius:14px 4px 14px 4px;padding:12px 16px;font-size:14px;line-height:1.7}
+.bd-dev b{font-family:'Yomogi',sans-serif;font-weight:400;font-size:17px;color:var(--blue);margin-right:6px}
+.bd-nt{margin:18px 0 0;font-size:12.5px;color:var(--sub);text-align:center}
+@media(max-width:860px){.bd-wrap{grid-template-columns:1fr;gap:32px}.bd-mock{max-width:620px;margin:0 auto;width:100%}.bd-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-steps li+li:after{display:none}}
+@media(max-width:640px){.bd-grid{grid-template-columns:1fr}.bd-hide-sp{display:none}.bd-phone{display:none}.bd-mock{padding-bottom:28px}.bd-first{padding:22px 16px 18px}.bd-first h3{font-size:21px}.bd-dev{grid-template-columns:1fr}.bd-f{padding:14px}.bd-f b{font-size:17px}}
+</style>
+<section id="board" class="sec bd" style="padding-top:0">
+<div class="in">
+  <div class="ttl"><span class="lab">準備中｜「私の部屋」ボード</span><h2>先生とふたりで書きこむ、<br>その子だけの「お部屋」。</h2><p>生徒ひとりにひとつずつ、先生とお子さまの両方が書きこめるボードをつくっています。<br class="sp-none">毎週の目標とふりかえり、先生が置いた問題への答え、いっしょにがんばる相棒。<br class="sp-none">授業のない日も、先生とのやりとりがひとつの場所に残るようにしたいと考えています。</p></div>
+
+  <div class="bd-wrap">
+    <div class="bd-mock">
+      <div class="bd-win" role="img" aria-label="「私の部屋」ボードの画面イメージ（開発中）。相棒キャラのひとこと、先週のふりかえり、今週の目標、先生が置いた問題と手書きの答え">
+        <div class="bd-bar"><i></i><i></i><i></i></div>
+        <div class="bd-top"><img src="img/chara-mairun.webp" alt="" width="54" height="54" loading="lazy"><div><small>女性講師専門のオンライン学習塾 まいるーむ</small><b>あかりのへや</b></div></div>
+        <div class="bd-grid">
+          <div class="bd-col">
+            <div class="bd-p bd-buddy"><img src="img/chara-mairun.webp" alt="" width="56" height="56" loading="lazy"><div class="bd-say">先週は「できた」が2つ！<br>今週もいっしょにがんばろう</div></div>
+            <div class="bd-p"><h4>先週のふりかえり</h4>
+              <div class="bd-rf">毎日課題を3回ぜんぶ出す<span class="bd-chip on">できた</span></div>
+              <div class="bd-rf">漢字ドリルを1日1ページ<span class="bd-chip">すこし</span></div>
+              <div class="bd-rf">朝6時半におきる<span class="bd-chip on">できた</span></div>
+            </div>
+            <div class="bd-p"><h4>今週の目標</h4>
+              <div class="bd-gl"><span>1</span>わり算の筆算を毎日5問</div>
+              <div class="bd-gl"><span>2</span>寝る前に明日の用意をする</div>
+            </div>
+          </div>
+          <div class="bd-col">
+            <div class="bd-p"><h4>問題と回答</h4>
+              <div class="bd-q"><div class="bd-qh"><em>問1</em>96 ÷ 4 を筆算でとこう。</div>
+                <div class="bd-ans bd-ans-h"><svg class="bd-hissan" viewBox="0 0 300 160" role="img" aria-label="96わる4の筆算。答えは24"><g fill="none" stroke="#3d3a3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".88"><path d="M41 32 Q71 30.5 99 31.5"/><path d="M45 32 Q37 45 42 59"/><path d="M50 83 Q74 81.5 97 83"/><path d="M50 134 Q74 135.5 98 133.5"/></g><g fill="#3d3a3a" opacity=".9" font-family="Yomogi, 'Zen Kurenaido', sans-serif" text-anchor="middle"><text x="58" y="25" font-size="22" transform="rotate(-4 58 25)">2</text><text x="79" y="24" font-size="22" transform="rotate(3 79 24)">4</text><text x="18" y="53" font-size="22" transform="rotate(-3 18 53)">4</text><text x="57" y="53" font-size="22" transform="rotate(2 57 53)">9</text><text x="79" y="54" font-size="22" transform="rotate(-3 79 54)">6</text><text x="58" y="77" font-size="22" transform="rotate(-2 58 77)">8</text><text x="59" y="103" font-size="22" transform="rotate(3 59 103)">1</text><text x="78" y="102" font-size="22" transform="rotate(-2 78 102)">6</text><text x="58" y="128" font-size="22" transform="rotate(-2 58 128)">1</text><text x="79" y="129" font-size="22" transform="rotate(3 79 129)">6</text><text x="79" y="153" font-size="22" transform="rotate(-3 79 153)">0</text><text x="148" y="86" font-size="15" transform="rotate(-2 148 86)">こたえ</text><text x="207" y="95" font-size="36" transform="rotate(-4 207 95)">24</text></g><path d="M236 58 C 222 46, 186 48, 176 66 C 168 84, 190 104, 214 102 C 240 99, 248 78, 238 64 C 234 58, 226 54, 218 54" fill="none" stroke="#e0464e" stroke-width="3" stroke-linecap="round"/><path d="M262 40 l6 9 l12 -18" fill="none" stroke="#e0464e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <span class="bd-memo">先生より：すらすら解けたね！</span>
+              </div>
+              <div class="bd-q bd-hide-sp"><div class="bd-qh"><em>問2</em>「春」がつく言葉を2つ書こう。</div>
+                <div class="bd-ans" style="height:40px"><span style="font-size:22px">春休み・春風</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bd-phone" aria-hidden="true">
+        <div class="bd-p"><h4>今週の目標</h4><div class="bd-gl"><span>1</span>わり算を毎日5問</div><div class="bd-gl"><span>2</span>明日の用意</div></div>
+        <div class="bd-p"><h4>ふりかえり</h4><div class="bd-rf">課題3回<span class="bd-chip on">できた</span></div></div>
+      </div>
+      <p class="bd-cap">※画面は開発中のイメージです（名前・内容は見本）</p>
+    </div>
+
+    <div class="bd-ft">
+      <div class="bd-f"><span>1</span><div><b>今週の目標を書いて、翌週にふりかえる</b><p>目標は3つまで。次の週に「できた・すこし・まだ」でふりかえります。中学生ならテストまでの目標、小学生なら毎日の小さな習慣。早起きのような生活の目標も書けます。</p></div></div>
+      <div class="bd-f"><span>2</span><div><b>先生の問題に、ペンや文字で答える</b><p>先生が問題文やプリントの写真を置き、お子さまは手書きかキーボードで答えます。先生の○つけとひとことも、同じボードに残ります。</p></div></div>
+      <div class="bd-f"><span>3</span><div><b>いっしょにがんばる相棒をえらぶ</b><p>まいるん・みみるん・こころん・るるんの4体から1体。ボードの中で「先週の目標、どうだった？」と声をかけてくれます。</p>
+        <div class="bd-ch"><img src="img/chara-mairun.webp" alt="まいるん" width="44" height="44" loading="lazy"><img src="img/chara-mimirun.webp" alt="みみるん" width="44" height="44" loading="lazy"><img src="img/chara-kokoron.webp" alt="こころん" width="44" height="44" loading="lazy"><img src="img/chara-rurun.webp" alt="るるん" width="44" height="44" loading="lazy"></div></div></div>
+    </div>
+  </div>
+
+  <div class="bd-first">
+    <h3>入塾したら、<span style="display:inline-block">まずは「お部屋づくり」から。</span></h3>
+    <p>はじめてボードを開いたときに、相棒といっしょに準備をします。</p>
+    <ol class="bd-steps">
+      <li><b>相棒をえらぶ</b><small>4体のなかから1体</small></li>
+      <li><b>呼び名をきめる</b><small>ニックネームでOK</small></li>
+      <li><b>ためし書き</b><small>ペンや文字で書いてみる</small></li>
+      <li><b>最初の目標をきめる</b><small>あとで先生と直せます</small></li>
+    </ol>
+    <div class="bd-dev">
+      <div><b>パソコン・iPad</b>目標・ふりかえりに加えて、問題への答えまで書きこめます。</div>
+      <div><b>スマホ</b>目標とふりかえりを、すきま時間に書けます。</div>
+    </div>
+  </div>
+  <p class="bd-nt">※「私の部屋」ボードは現在準備中の機能です。画面や内容は変わることがあります。始まる時期は決まりしだいお知らせします。</p>
+</div>
+</section>
+
 <!-- きみへ（子ども向け） -->
 <section class="sec" style="padding-top:0">
 <div class="in" style="max-width:760px">
