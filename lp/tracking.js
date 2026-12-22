@@ -9,6 +9,14 @@
  * - フォーム到達と Lead には、どのLPから来たか（lp）を付けて送る（sessionStorage の mr_lp。LPを通っていなければ none）
  * - /lp/form/・/lp/thanks/ を再読み込み・戻る/進むで開き直したときは、到達と Lead を送り直さない（二重計測を防ぐ）
  */
+/* Microsoft Clarity（公式サイトと同じプロジェクト zp5rr2r1i7）：/lp/ 以下の全ページ。本番以外では読み込まない */
+(function (c, l, a, r, i, t, y) {
+  if (!/(^|\.)myroom-juku\.jp$/.test(c.location.hostname)) return;
+  c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+  t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+  y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+})(window, document, "clarity", "script", "zp5rr2r1i7");
+
 (function () {
   var META_PIXEL_ID = '1498422078924156'; // まいるーむ_ピクセル（公式サイトと同じ）
   if (!META_PIXEL_ID) return;
