@@ -96,7 +96,8 @@ a.btn{display:block;margin-top:28px;background:#fff;border:2px solid #D4506D;col
   var $=function(id){return document.getElementById(id)};
   var raw=null;try{raw=JSON.parse(sessionStorage.getItem('mr_lead')||'null')}catch(e){}
   if(!raw||!raw.mail)return; /* 申込み直後でなければ予約は出さない */
-  var lead={want:'無料体験授業を申し込む',name:raw.name||'',kana:'',mail:raw.mail,tel:raw.tel||'',grade:raw.grade||'',pref:'',msg:'（広告LPからのお申し込み）',hp:'',page:'/lp/'};
+  var mon=false;try{mon=sessionStorage.getItem('mr_lp')==='meta-lp-monitor'}catch(e){}
+  var lead={want:'無料体験授業を申し込む',name:raw.name||'',kana:'',mail:raw.mail,tel:raw.tel||'',grade:raw.grade||'',pref:'',msg:(mon?'【モニター生の応募（授業料3ヶ月無料）】':'')+'（広告LPからのお申し込み）',hp:'',page:mon?'/lp/monitor/':'/lp/'};
   var sel={date:'',time:'',label:''},days=[],lastFocus=null;
   function post(o){return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
   function openBk(){lastFocus=document.activeElement;$('bk').classList.add('on');document.body.style.overflow='hidden';$('bk-x').focus();if(!days.length)loadSlots()}
@@ -149,5 +150,16 @@ a.btn{display:block;margin-top:28px;background:#fff;border:2px solid #D4506D;col
 })();
 </script>
 
+<script>
+/* モニター募集LPから来た人だけ、「体験」向けの文言をモニター向けにする */
+(function(){
+  var mon=false;try{mon=sessionStorage.getItem('mr_lp')==='meta-lp-monitor'}catch(e){}
+  if(!mon)return;
+  var t=document.getElementById('bk-ttl');if(t)t.textContent='モニター開始の前に、まずお話を聞かせてください';
+  var p=t&&document.querySelector('#bk-step1>p');if(p)p.textContent='お子さまに合う先生と、モニターの進め方を決めるための面談です。';
+  var steps=document.querySelectorAll('.card .step span:last-child');
+  if(steps.length===3){steps[1].textContent='オンライン面談（60分）で、お悩みと協力のお願いを確認します';steps[2].textContent='モニター受講スタート（授業料3ヶ月無料）';}
+})();
+</script>
 </body>
 </html>
