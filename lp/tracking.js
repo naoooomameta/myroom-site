@@ -5,7 +5,7 @@
  * - /lp/form/：InitiateCheckout と ViewContent（フォーム到達。フォームのページに入った時点）
  * - LINE相談ボタンのタップ：Contact
  * - /lp/thanks/：Lead（無料体験の申込み完了）
- * - /lp/・/lp/test/・/lp/habit/ の申込みボタンのタップ：LpCtaClick（独自イベント。広告の最適化には使わない）
+ * - /lp/・/lp/test/・/lp/habit/・/lp/monitor/ の申込みボタンのタップ：LpCtaClick（独自イベント。広告の最適化には使わない）
  * - フォーム到達と Lead には、どのLPから来たか（lp）を付けて送る（sessionStorage の mr_lp。LPを通っていなければ none）
  * - /lp/form/・/lp/thanks/ を再読み込み・戻る/進むで開き直したときは、到達と Lead を送り直さない（二重計測を防ぐ）
  */
@@ -55,8 +55,8 @@
     fbq('track', 'ViewContent', { content_name: 'まいるーむ LP フォーム到達', lp: lpName });
   }
 
-  /* 申込みボタンのタップ（LpCtaClick）：/lp/・/lp/test/・/lp/habit/ だけ。B版は対象外 */
-  var ctaLp = { '/lp/': 'meta-lp-v1', '/lp/test/': 'meta-lp-test', '/lp/habit/': 'meta-lp-habit' }[location.pathname.replace(/\/?$/, '/')];
+  /* 申込みボタンのタップ（LpCtaClick）：/lp/・/lp/test/・/lp/habit/・/lp/monitor/ だけ。B版は対象外 */
+  var ctaLp = { '/lp/': 'meta-lp-v1', '/lp/test/': 'meta-lp-test', '/lp/habit/': 'meta-lp-habit', '/lp/monitor/': 'meta-lp-monitor' }[location.pathname.replace(/\/?$/, '/')];
   if (ctaLp) {
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[href^="/lp/form/"]') : null;

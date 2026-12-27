@@ -47,7 +47,7 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
 <img src="/lp/img/yonaha-wave.jpg" alt="手を振る塾長" style="flex:0 0 96px;width:96px;height:96px;object-fit:cover;object-position:50% 25%;border-radius:50%;border:3px solid #fff">
 <p style="margin:0;background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.6">お会いできるのを<br>楽しみにしています！<br><span style="font-size:11px">塾長　與那覇（よなは）</span></p>
 </div>
-<h2 class="h2" style="margin-top:18px">1週間無料体験<br>お申し込み</h2>
+<h2 class="h2" id="form-title" style="margin-top:18px">1週間無料体験<br>お申し込み</h2>
 <p id="form-note" style="margin:4px 0 16px;text-align:center;font-size:13px">30秒で完了／いまなら入会金0円</p>
 <form name="trial" method="POST" action="/lp/thanks/" data-netlify="true" netlify-honeypot="bot-field" id="trial-form" style="background:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
 <input type="hidden" name="form-name" value="trial">
@@ -59,7 +59,8 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
 <label style="display:flex;flex-direction:column;gap:4px;font-size:13px"><span>電話番号<span style="display:inline-block;margin-left:6px;background:#EFE6DF;color:#6E5B52;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:4px;vertical-align:2px">任意</span><span style="font-size:11px;color:#6E5B52">　面談日程のご連絡用</span></span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="090-0000-0000" style="font:inherit;font-size:16px;padding:12px;border:1.5px solid #E5D3CC;border-radius:10px"></label>
 <label style="display:flex;flex-direction:column;gap:4px;font-size:13px"><span>お子さまの学年<span style="display:inline-block;margin-left:6px;background:#D4506D;color:#fff;font-size:11px;line-height:1.5;padding:1px 7px;border-radius:4px;vertical-align:2px">必須</span></span><select name="grade" required style="font:inherit;font-size:16px;padding:12px;border:1.5px solid #E5D3CC;border-radius:10px;background:#fff"><option value="">選択してください</option><option>小1〜小3</option><option>小4</option><option>小5</option><option>小6</option><option>中1</option><option>中2</option><option>中3</option></select></label>
 <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" name="agree" value="同意" required style="width:20px;height:20px"><span><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span></label>
-<button type="submit" class="cta" style="border:0;width:100%;font-family:inherit">無料で体験を申し込む<small>しつこい勧誘はしません</small></button>
+<label id="monitor-ok" style="display:none;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" name="monitor_ok" value="確認" style="width:20px;height:20px;flex:none;margin-top:2px"><span>受講の感想と、同意の範囲での顔出し協力のお願いを確認しました</span></label>
+<button type="submit" id="form-submit" class="cta" style="border:0;width:100%;font-family:inherit">無料で体験を申し込む<small>しつこい勧誘はしません</small></button>
 </form>
 <p style="margin:22px 0 8px;text-align:center;font-size:13px">申し込みの前に、聞いておきたいことがある方へ</p>
 <a href="https://lin.ee/Wj2ec7i" target="_blank" rel="noopener" id="line-cta" style="display:block;text-align:center;background:#fff;border:2px solid #06C755;color:#058A3C;text-decoration:none;border-radius:40px;padding:12px;font-weight:500">LINEでまず相談する</a>
@@ -78,7 +79,16 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
   // どのLPから来たか（/lp/=meta-lp-v1、/lp/test/=meta-lp-test、/lp/habit/=meta-lp-habit）
   var lpv='meta-lp-v1';try{lpv=sessionStorage.getItem('mr_lp')||lpv}catch(e){}
   if(fm&&fm.elements['lp'])fm.elements['lp'].value=lpv;
-  var lpPath={'meta-lp-test':'/lp/test/','meta-lp-habit':'/lp/habit/','meta-lp-test-b':'/lp/test-b/','meta-lp-habit-b':'/lp/habit-b/'}[lpv]||'/lp/';
+  var lpPath={'meta-lp-test':'/lp/test/','meta-lp-habit':'/lp/habit/','meta-lp-test-b':'/lp/test-b/','meta-lp-habit-b':'/lp/habit-b/','meta-lp-monitor':'/lp/monitor/'}[lpv]||'/lp/';
+  var mon=lpv==='meta-lp-monitor';
+  if(mon){
+    document.title='モニター生のお申し込み｜まいるーむ';
+    document.getElementById('form-title').textContent='モニター生のお申し込み';
+    document.getElementById('form-note').textContent='30秒で完了／募集は3名です';
+    document.getElementById('form-back').setAttribute('href','/lp/monitor/');
+    var ok=document.getElementById('monitor-ok');ok.style.display='flex';ok.querySelector('input').required=true;
+    document.getElementById('form-submit').innerHTML='モニターに応募する<small>授業料3ヶ月無料</small>';
+  }
   // /lp/test-b/・/lp/habit-b/ から来た人：戻るリンクを元のLPへ、料金に触れない注記へ
   if(/-b$/.test(lpv)){var bk=document.getElementById('form-back');if(bk)bk.setAttribute('href',lpPath);var nt=document.getElementById('form-note');if(nt)nt.textContent='30秒で完了／しつこい勧誘はしません';}
   // 送信（Netlify Forms）→ サンクスページへ
@@ -89,7 +99,7 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
       .then(function(r){if(!r.ok)throw r;
         try{sessionStorage.setItem('mr_lead',JSON.stringify({name:fm.elements['name'].value,mail:fm.elements['email'].value,tel:fm.elements['tel'].value,grade:fm.elements['grade'].value}))}catch(e){}
         /* サンクスメール（ご案内資料つき）と申込み一覧への記録。公式サイトと同じ受付の仕組みへ送る */
-        var lead={kind:'lead',want:'無料体験授業を申し込む',name:fm.elements['name'].value,kana:'',mail:fm.elements['email'].value,tel:fm.elements['tel'].value,grade:fm.elements['grade'].value,pref:'',msg:'（広告LPからのお申し込み：'+lpv+'）',hp:'',page:lpPath};
+        var lead={kind:'lead',want:'無料体験授業を申し込む',name:fm.elements['name'].value,kana:'',mail:fm.elements['email'].value,tel:fm.elements['tel'].value,grade:fm.elements['grade'].value,pref:'',msg:(mon?'【モニター生の応募（授業料3ヶ月無料）】':'')+'（広告LPからのお申し込み：'+lpv+'）',hp:'',page:lpPath};
         var go=function(){location.href='/lp/thanks/'};
         var t=setTimeout(go,4000);
         fetch('https://script.google.com/macros/s/AKfycbzjLcY76mrR_tBBXO00AW13_FE0A4dY3xyvjqhFf86wy1AxD2Cmr9QN_7sgByAp4voJ/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(lead)})
