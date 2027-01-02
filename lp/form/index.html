@@ -79,8 +79,9 @@ input:focus,select:focus{outline:2px solid #D4506D;outline-offset:1px}
   // どのLPから来たか（/lp/=meta-lp-v1、/lp/test/=meta-lp-test、/lp/habit/=meta-lp-habit）
   var lpv='meta-lp-v1';try{lpv=sessionStorage.getItem('mr_lp')||lpv}catch(e){}
   if(fm&&fm.elements['lp'])fm.elements['lp'].value=lpv;
-  var lpPath={'meta-lp-test':'/lp/test/','meta-lp-habit':'/lp/habit/','meta-lp-test-b':'/lp/test-b/','meta-lp-habit-b':'/lp/habit-b/','meta-lp-monitor':'/lp/monitor/'}[lpv]||'/lp/';
+  var lpPath={'meta-lp-test':'/lp/test/','meta-lp-habit':'/lp/habit/','meta-lp-test-b':'/lp/test-b/','meta-lp-habit-b':'/lp/habit-b/','meta-lp-monitor':'/lp/monitor/','meta-lp-promise':'/lp/promise/'}[lpv]||'/lp/';
   var mon=lpv==='meta-lp-monitor';
+  if(lpv==='meta-lp-promise')document.getElementById('form-back').setAttribute('href','/lp/promise/');
   if(mon){
     document.title='モニター生のお申し込み｜まいるーむ';
     document.getElementById('form-title').textContent='モニター生のお申し込み';
